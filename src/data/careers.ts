@@ -1,4 +1,4 @@
-import { Career } from "@/lib/types";
+import { Career, Concentration } from "@/lib/types";
 
 // Salary (10th percentile / median / 90th percentile) and 10-year growth figures
 // come from the U.S. Bureau of Labor Statistics Occupational Outlook Handbook
@@ -2008,6 +2008,58 @@ export const careers: Career[] = [
     studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }, { name: "The Readers' Lounge", uri: "the-readers-lounge-3" }],
     skills: ["Lesson planning", "Literary analysis", "Feedback on writing", "Classroom management"],
     trajectory: ["Classroom Teacher", "Department Chair", "Instructional Coach", "Principal"],
+  },
+  {
+    id: "social-studies-teacher", title: "Social Studies Teacher",
+    majorIds: ["history", "middle-grades-education"],
+    summary: "Teach history, civics, geography, and economics to middle or high school students.",
+    salary: { low: 48780, median: 72040, high: 107600 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm",
+    employers: ["Public school districts", "Charter and private schools", "Museums' education departments", "Tutoring and test-prep companies"],
+    strategies: ["Complete teacher licensure through the Comprehensive Social Studies concentration", "Get classroom hours through tutoring or student teaching", "Pass your state's social studies licensure exam", "Build lessons around primary sources and local history", "Coach Model UN, debate, or a history club"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Earlie Endris Thorpe Historical Society", uri: "earlie-endris-thorpe-historical-society" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    skills: ["Lesson planning", "Historical analysis", "Leading discussions", "Classroom management"],
+    trajectory: ["Classroom Teacher", "Department Chair", "Instructional Coach", "Principal"],
+  },
+  {
+    id: "spanish-teacher", title: "Spanish Teacher",
+    majorIds: ["language-and-literature"],
+    summary: "Teach Spanish language and Hispanic cultures to middle or high school students.",
+    salary: { low: 48780, median: 72040, high: 107600 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm",
+    employers: ["Public school districts", "Charter, private, and language-immersion schools", "Community colleges (with a graduate degree)", "Language-learning companies"],
+    strategies: ["Complete the Spanish Secondary Education concentration for licensure", "Study abroad or do an immersion program to build fluency", "Pass your state's world-language licensure exams", "Get classroom hours through tutoring or student teaching", "Consider adding an ESL endorsement"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    skills: ["Spanish fluency", "Lesson planning", "Cultural knowledge", "Classroom management"],
+    trajectory: ["Classroom Teacher", "World Languages Department Chair", "Instructional Coach", "Principal"],
+  },
+  {
+    id: "theatre-dance-teacher", title: "Theatre and Dance Teacher",
+    majorIds: ["theatre"],
+    summary: "Teach acting, dance, and stagecraft in K-12 schools and direct student productions.",
+    salary: { low: 48780, median: 72040, high: 107600 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm",
+    employers: ["Public school districts", "Arts magnet and charter schools", "Community theatres and dance studios", "After-school arts programs"],
+    strategies: ["Complete the Theatre or Dance K-12 Education concentration for licensure", "Direct or choreograph student and community productions", "Get classroom hours through student teaching", "Teach summer arts camps or studio classes", "Build a portfolio of productions you've staged"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    skills: ["Directing", "Choreography", "Lesson planning", "Classroom management"],
+    trajectory: ["Classroom Teacher", "Arts Department Chair", "District Arts Coordinator", "Principal"],
+  },
+  {
+    id: "art-teacher", title: "Art Teacher",
+    majorIds: ["art-and-design", "elementary-education"],
+    summary: "Teach drawing, painting, design, and art history to K-12 students.",
+    salary: { low: 48780, median: 72040, high: 107600 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm",
+    employers: ["Public school districts", "Arts magnet and private schools", "Museums' education departments", "Community art centers"],
+    strategies: ["Complete a teacher licensure program in art", "Keep a strong studio portfolio of your own work", "Get classroom hours through student teaching or art camps", "Volunteer with museum or community art programs", "Show your work in student and local exhibitions"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    skills: ["Studio art", "Lesson planning", "Art history", "Classroom management"],
+    trajectory: ["Classroom Teacher", "Arts Department Chair", "District Arts Coordinator", "Principal"],
   },
   {
     id: "translator", title: "Translator",
@@ -5647,6 +5699,15 @@ export function careersForMajor(majorId: string): Career[] {
     ...matches.filter((c) => c.majorIds[0] === majorId),
     ...matches.filter((c) => c.majorIds[0] !== majorId),
   ];
+}
+
+// A concentration's careers in its listed order; a concentration without its
+// own list shows every career for the major.
+export function careersForConcentration(majorId: string, concentration?: Concentration): Career[] {
+  if (!concentration?.careerIds) return careersForMajor(majorId);
+  return concentration.careerIds
+    .map((id) => careers.find((c) => c.id === id))
+    .filter((c): c is Career => c !== undefined);
 }
 
 // Labels match the BLS "job outlook" wording for the 2025–35 projections.

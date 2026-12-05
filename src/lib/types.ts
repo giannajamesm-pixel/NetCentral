@@ -55,6 +55,24 @@ export interface Major {
   careerPaths: string[];
 }
 
+// A concentration within an NCCU major (2026–2027 Undergraduate Catalog).
+// Scored by the quiz the same way as a major, so keep `riasec` on the same
+// 0–3 scale as `majors.ts`.
+export interface Concentration {
+  id: string; // unique within its major
+  name: string;
+  // For majors that bundle two NCCU degrees (e.g. "Language and Literature"
+  // covers English and Spanish), the degree this concentration belongs to.
+  program?: string;
+  description: string;
+  riasec: RiasecScores;
+  valueTags: ValueTag[];
+  interestTags: InterestTag[];
+  // Career ids from careers.ts, best fit first. Omit to show every career
+  // for the major (general / student-designed concentrations).
+  careerIds?: string[];
+}
+
 export interface StudentOrg {
   name: string;
   uri?: string;
@@ -103,4 +121,10 @@ export interface MajorMatch {
   matchedValueLabels: string[];
   matchedInterestLabels: string[];
   reason: string;
+  // The major's concentration that best fits the student's answers, when
+  // the major has concentrations.
+  concentration?: {
+    concentration: Concentration;
+    reason: string;
+  };
 }

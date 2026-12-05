@@ -27,6 +27,8 @@ NetCentral is a web app for North Carolina Central University students: a short 
 
 - `src/data/simulations.ts` — Forage virtual job simulations, each tagged with the career ids it previews. A career's matches show in a "Try the job" box on its card (4, with a "Show all" toggle) and as roadmap project steps (first two, in years 2 and 3). `careerSkills` holds general Forage courses that go on every roadmap, one per year. Students sign in on Forage themselves; NetCentral only links out.
 
+- `src/data/concentrations.ts` — each major's concentrations (NCCU 2026–2027 catalog), keyed by major id, plus `tracksByMajor` (online/accelerated/combined-degree formats, which are not concentrations). Each concentration has its own `riasec`/tags (same scale as majors) so `matchMajors` can attach the best-fit concentration to each quiz match, and a `careerIds` list (best fit first; omit for "general" concentrations to show every career) that the Explorer's concentration dropdown filters by (`?concentration=<id>` deep link).
+
 Only `/`, `/quiz`, `/explore` (plus `/explore/<careerId>`), and `/bizprep` are built. There is no alumni or side-income feature; don't link to routes that don't exist.
 
 ## Data model & scoring (read before editing quiz.ts, majors.ts, or matching.ts)

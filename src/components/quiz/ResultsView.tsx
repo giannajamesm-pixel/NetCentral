@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { careersForConcentration } from "@/data/careers";
 import { aidLinksFor, regionNotes } from "@/data/quizContext";
 import { MajorMatch, RiasecKey, RiasecScores } from "@/lib/types";
 
@@ -57,10 +58,15 @@ export default function ResultsView({
 
       <div className="mt-12 flex flex-col gap-5">
         {matches.map((m, i) => {
+          const conc = m.concentration?.concentration;
+          const careerChips = conc
+            ? careersForConcentration(m.major.id, conc).slice(0, 3).map((c) => c.title)
+            : m.major.careerPaths;
+
           return (
           <Link
             key={m.major.id}
-            href={`/explore?major=${m.major.id}`}
+            href={`/explore?major=${m.major.id}${conc ? `&concentration=${conc.id}` : ""}`}
             className="group block rounded-3xl border border-ink-100 bg-surface p-7 shadow-sm transition hover:border-primary-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -84,8 +90,21 @@ export default function ResultsView({
               {m.reason}
             </div>
 
+            {m.concentration && conc && (
+              <div className="mt-3 rounded-2xl border border-primary-100 bg-primary-50/60 p-4 text-sm text-ink-700">
+                <span className="text-xs font-bold uppercase tracking-wide text-primary-600">
+                  Best-fit concentration
+                </span>
+                <p className="font-display mt-1 text-lg font-bold text-ink-900">
+                  {conc.program ? `${conc.program}: ` : ""}
+                  {conc.name}
+                </p>
+                <p className="mt-1">{m.concentration.reason}</p>
+              </div>
+            )}
+
             <div className="mt-4 flex flex-wrap gap-2">
-              {m.major.careerPaths.map((c) => (
+              {careerChips.map((c) => (
                 <span
                   key={c}
                   className="rounded-full border border-ink-100 bg-white px-3 py-1 text-xs font-medium text-ink-700"
@@ -96,7 +115,7 @@ export default function ResultsView({
             </div>
 
             <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
-              Explore careers for {m.major.name}
+              Explore careers for {conc ? conc.name : m.major.name}
               <span aria-hidden className="transition group-hover:translate-x-1">→</span>
             </span>
           </Link>

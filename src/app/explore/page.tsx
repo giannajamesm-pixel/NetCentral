@@ -12,7 +12,7 @@ export default async function ExplorePage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { major } = await searchParams;
+  const { major, concentration } = await searchParams;
 
   return (
     <>
@@ -21,6 +21,9 @@ export default async function ExplorePage({
         <ExploreClient
           key={typeof major === "string" ? major : "all-majors"}
           initialMajorId={typeof major === "string" ? major : undefined}
+          initialConcentrationId={
+            typeof concentration === "string" ? concentration : undefined
+          }
         />
       </main>
     </>

@@ -2,16 +2,26 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import CareerCard from "@/components/explore/CareerCard";
-import { careersForMajor } from "@/data/careers";
+import { careersForConcentration } from "@/data/careers";
+import { concentrationsFor, tracksFor } from "@/data/concentrations";
 import { majors } from "@/data/majors";
+import { Concentration } from "@/lib/types";
 
 export default function ExploreClient({
   initialMajorId,
+  initialConcentrationId,
 }: {
   initialMajorId?: string;
+  initialConcentrationId?: string;
 }) {
   const [majorId, setMajorId] = useState<string | undefined>(
     majors.some((m) => m.id === initialMajorId) ? initialMajorId : undefined
+  );
+  const [concentrationId, setConcentrationId] = useState<string | undefined>(
+    initialMajorId &&
+      concentrationsFor(initialMajorId).some((c) => c.id === initialConcentrationId)
+      ? initialConcentrationId
+      : undefined
   );
   const [query, setQuery] = useState("");
   const [careerQuery, setCareerQuery] = useState("");
@@ -38,9 +48,18 @@ export default function ExploreClient({
   }, [majorId, isChoosingMajor]);
 
   const selected = majors.find((m) => m.id === majorId);
+  const concentrations = majorId ? concentrationsFor(majorId) : [];
+  const tracks = majorId ? tracksFor(majorId) : [];
+  const concentration = concentrations.find((c) => c.id === concentrationId);
   const careers = useMemo(
-    () => (majorId ? careersForMajor(majorId) : []),
-    [majorId]
+    () =>
+      majorId
+        ? careersForConcentration(
+            majorId,
+            concentrationsFor(majorId).find((c) => c.id === concentrationId)
+          )
+        : [],
+    [majorId, concentrationId]
   );
   const filteredCareers = useMemo(() => {
     const terms = careerQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -49,6 +68,16 @@ export default function ExploreClient({
       return terms.every((term) => searchable.includes(term));
     });
   }, [careers, careerQuery]);
+
+  // Concentrations grouped by program, for majors that bundle two degrees.
+  const programGroups = useMemo(() => {
+    const groups = new Map<string, Concentration[]>();
+    for (const c of majorId ? concentrationsFor(majorId) : []) {
+      const key = c.program ?? "";
+      groups.set(key, [...(groups.get(key) ?? []), c]);
+    }
+    return [...groups.entries()];
+  }, [majorId]);
 
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -65,13 +94,29 @@ export default function ExploreClient({
     return [...groups.entries()];
   }, [query]);
 
+  function updateUrl(major: string, conc?: string) {
+    window.history.replaceState(
+      null,
+      "",
+      `/explore?major=${major}${conc ? `&concentration=${conc}` : ""}`
+    );
+  }
+
   function pick(id: string) {
     focusCareersAfterPick.current = true;
     setMajorId(id);
+    setConcentrationId(undefined);
     setCareerQuery("");
     setQuery("");
     setIsChoosingMajor(false);
-    window.history.replaceState(null, "", `/explore?major=${id}`);
+    updateUrl(id);
+  }
+
+  function pickConcentration(id: string) {
+    const next = id || undefined;
+    setConcentrationId(next);
+    setCareerQuery("");
+    if (majorId) updateUrl(majorId, next);
   }
 
   function clearCareerSearch() {
@@ -188,6 +233,82 @@ export default function ExploreClient({
                 {careers.length} career {careers.length === 1 ? "path" : "paths"}
               </span>
             </div>
+
+            {concentrations.length > 0 && (
+              <div className="review-panel mb-5 p-5 sm:p-6">
+                <label
+                  htmlFor="concentration-select"
+                  className="block text-sm font-semibold text-ink-900"
+                >
+                  Concentration
+                </label>
+                <select
+                  id="concentration-select"
+                  value={concentrationId ?? ""}
+                  onChange={(e) => pickConcentration(e.target.value)}
+                  className="mt-3 min-h-12 w-full rounded-xl border border-ink-100 bg-white px-4 py-3 text-sm font-medium text-ink-900 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+                >
+                  <option value="">
+                    All {concentrations.length} concentrations
+                  </option>
+                  {programGroups.map(([program, list]) =>
+                    program ? (
+                      <optgroup key={program} label={program}>
+                        {list.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      list.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))
+                    )
+                  )}
+                </select>
+                {concentration ? (
+                  <p className="mt-3 text-sm text-ink-700">
+                    {concentration.program && (
+                      <span className="font-semibold text-ink-900">
+                        {concentration.program}.{" "}
+                      </span>
+                    )}
+                    {concentration.description}{" "}
+                    <span className="text-ink-500">
+                      {concentration.careerIds
+                        ? `Showing ${careers.length} careers that fit this concentration.`
+                        : "Every career for the major fits this concentration."}
+                    </span>
+                  </p>
+                ) : (
+                  <p className="mt-3 text-sm text-ink-500">
+                    Pick a concentration to narrow the careers to the ones it
+                    prepares you for.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {tracks.length > 0 && (
+              <div className="mb-5">
+                <h3 className="text-xs font-bold uppercase tracking-wide text-ink-500">
+                  Ways to complete this major
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {tracks.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-lg border border-ink-100 bg-white px-3 py-1 text-xs font-medium text-ink-700"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="review-panel mb-5 p-5 sm:p-6">
               <label htmlFor="career-search" className="block text-sm font-semibold text-ink-900">

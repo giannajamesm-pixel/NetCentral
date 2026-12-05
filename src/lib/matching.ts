@@ -1,6 +1,8 @@
 import { quizQuestions } from "@/data/quiz";
 import { majors as allMajorsData } from "@/data/majors";
+import { concentrationsFor } from "@/data/concentrations";
 import {
+  Concentration,
   InterestTag,
   Major,
   MajorMatch,
@@ -151,10 +153,60 @@ export function matchMajors(
       matchedValueLabels,
       matchedInterestLabels,
       reason,
+      concentration: bestConcentration(
+        major.id,
+        scores,
+        topTraits,
+        topValues,
+        topInterests
+      ),
     };
   });
 
   return matches.sort((a, b) => b.score - a.score).slice(0, topN);
+}
+
+// Scores each of the major's concentrations the same way majors are scored
+// and returns the best fit (ties go to the one listed first).
+function bestConcentration(
+  majorId: string,
+  scores: QuizScores,
+  topTraits: RiasecKey[],
+  topValues: ValueTag[],
+  topInterests: InterestTag[]
+): MajorMatch["concentration"] {
+  const options = concentrationsFor(majorId);
+  if (options.length === 0) return undefined;
+
+  let best: Concentration = options[0];
+  let bestScore = -Infinity;
+  for (const c of options) {
+    let s = 0;
+    for (const key of Object.keys(c.riasec) as RiasecKey[]) {
+      s += c.riasec[key] * scores.riasec[key];
+    }
+    s += c.valueTags.filter((t) => topValues.includes(t)).length * 6;
+    s += c.interestTags.filter((t) => topInterests.includes(t)).length * 4;
+    if (s > bestScore) {
+      best = c;
+      bestScore = s;
+    }
+  }
+
+  const traits = topTraits.filter((t) => best.riasec[t] >= 2).map((t) => RIASEC_LABELS[t]);
+  const interests = best.interestTags
+    .filter((t) => topInterests.includes(t))
+    .map((t) => INTEREST_LABELS[t]);
+  const parts: string[] = [];
+  if (interests.length > 0) parts.push(`your interest in ${interests.slice(0, 2).join(" and ")}`);
+  if (traits.length > 0) parts.push(`your ${traits[0]}`);
+
+  const reason =
+    parts.length > 0
+      ? `Of its ${options.length} concentrations, ${best.name} fits ${parts.join(" and ")} best.`
+      : `Of its ${options.length} concentrations, ${best.name} is the closest fit to your answers.`;
+
+  return { concentration: best, reason };
 }
 
 function buildReason(
