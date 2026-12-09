@@ -1,4 +1,5 @@
 import { Career, Concentration } from "@/lib/types";
+import { dailyCareers } from "./dailyCareers";
 
 // Salary (10th percentile / median / 90th percentile) and 10-year growth figures
 // come from the U.S. Bureau of Labor Statistics Occupational Outlook Handbook
@@ -8,7 +9,7 @@ import { Career, Concentration } from "@/lib/types";
 // Entries without `blsUrl` (Engineer, Correctional Administrator) keep rounded
 // estimates, and careers with no reliable pay data omit `salary`.
 // `employers` and `strategies` are original editorial content.
-export const careers: Career[] = [
+const baseCareers: Career[] = [
   // STEM & Technology
   {
     id: "software-developer", title: "Software Developer",
@@ -6804,6 +6805,9 @@ export const careers: Career[] = [
     trajectory: ["Reserve Flight Attendant", "Line Flight Attendant", "Lead / Purser", "Inflight Supervisor / Trainer"],
   },
 ];
+
+// Careers added by the daily research job live in ./dailyCareers, one file per day.
+export const careers: Career[] = [...baseCareers, ...dailyCareers];
 
 // A career's first majorId is the major it's primarily built around. List those
 // careers first, then ones the major shares with other majors (e.g. Software
