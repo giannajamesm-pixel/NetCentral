@@ -245,7 +245,7 @@ export const careers_20261209: Career[] = [
     growthPct: 5,
     blsUrl: "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
     employers: ["Public accounting firms", "Corporate tax departments", "Tax preparation firms", "Government revenue agencies"],
-    strategies: ["Take individual and corporate tax courses", "Volunteer with VITA (Volunteer Income Tax Assistance) during tax season", "Complete a busy-season tax internship at an accounting firm", "Plan your 150 credit hours and sit for the CPA exam"],
+    strategies: ["Take individual and corporate tax courses", "Volunteer with VITA (Volunteer Income Tax Assistance) during tax season", "Complete a busy-season tax internship at an accounting firm", "Pass the CPA exam, then use NC's 150-credit-hour route (1 year of experience) or its bachelor's-in-accounting route (2 years of experience)"],
     studentOrgs: [{ name: "NABA (National Association of Black Accountants), NCCU", uri: "naba-inc-nccu" }, { name: "Financial Management Society", url: "https://www.nccu.edu/business/student-professional-development-and-career-management/student-organizations#financial-management-society" }],
     resources: [{ name: "AICPA (American Institute of CPAs)", url: "https://www.aicpa-cima.com/" }],
     skills: ["Tax law", "Tax software", "Research", "Client communication"],
@@ -1481,7 +1481,7 @@ export const careers_20261209: Career[] = [
     growthPct: 0,
     blsUrl: "https://www.bls.gov/ooh/education-training-and-library/kindergarten-and-elementary-school-teachers.htm",
     employers: ["Public school dual language programs", "Charter schools", "Private bilingual schools", "International schools"],
-    strategies: ["Build academic-level Spanish through coursework and study abroad", "Volunteer in a Durham or Wake dual language classroom", "Pass the Praxis exams for your North Carolina teaching license", "Add a Spanish or ESL license area"],
+    strategies: ["Build academic-level Spanish through coursework and study abroad", "Volunteer in a Durham or Wake dual language classroom", "Pass North Carolina's elementary licensure tests: Pearson's NC Foundations of Reading plus a math test", "Add a Spanish or ESL license area"],
     studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }],
     resources: [{ name: "North Carolina Department of Public Instruction — Educator Licensure", url: "https://www.dpi.nc.gov/educators/educators-licensure/apply-nc-educator-license" }],
     skills: ["Spanish fluency", "Lesson planning", "Language development", "Classroom management"],
@@ -1626,7 +1626,7 @@ export const careers_20261209: Career[] = [
     growthPct: 0,
     blsUrl: "https://www.bls.gov/ooh/education-training-and-library/kindergarten-and-elementary-school-teachers.htm",
     employers: ["Public elementary schools", "Charter schools", "Tutoring and literacy nonprofits", "Private schools"],
-    strategies: ["Choose the literacy concentration and science-of-reading coursework", "Tutor young readers with a literacy nonprofit", "Pass the Praxis exams for your North Carolina license", "Consider a master's in reading education for the NC reading specialist license"],
+    strategies: ["Choose the literacy concentration and science-of-reading coursework", "Tutor young readers with a literacy nonprofit", "Pass North Carolina's elementary licensure tests, including Pearson's NC Foundations of Reading", "Consider a master's in reading education for the NC reading specialist license"],
     studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "The Readers' Lounge", uri: "the-readers-lounge-3" }],
     resources: [{ name: "ProLiteracy", url: "https://www.proliteracy.org/" }],
     skills: ["Reading assessment", "Small-group teaching", "Phonics", "Data use"],
@@ -1748,5 +1748,631 @@ export const careers_20261209: Career[] = [
     resources: [{ name: "National Science Teaching Association", url: "https://www.nsta.org/" }],
     skills: ["Science teaching", "Outdoor leadership", "Program design", "Public speaking"],
     trajectory: ["Seasonal Naturalist", "Environmental Educator", "Education Coordinator", "Director of Education"],
+  },
+
+  // ======================================================================
+  // Test run, 2026-12-09: 5 more careers per category (40 total), researched
+  // live by the career-researcher subagents. Pay and growth below were read
+  // directly from bls.gov OOH pages on this run (May 2025 wages, 2025-35).
+  // ======================================================================
+
+  // === STEM ===
+  // Physics
+  // Source: https://www.bls.gov/ooh/life-physical-and-social-science/nuclear-technicians.htm
+  {
+    id: "nuclear-technician", title: "Nuclear Technician",
+    majorIds: ["physics", "chemistry-biochemistry"],
+    summary: "Help run nuclear power plant and research reactor equipment, monitor radiation levels, and test samples.",
+    salary: { low: 73150, median: 110240, high: 133600 },
+    growthPct: 1,
+    blsUrl: "https://www.bls.gov/ooh/life-physical-and-social-science/nuclear-technicians.htm",
+    employers: ["Nuclear power plants (such as Duke Energy's NC plants)", "National laboratories", "Isotope producers and nuclear medicine suppliers", "Federal agencies (DOE, NRC)"],
+    strategies: ["Take modern physics, nuclear physics, and electronics lab courses", "Apply for a summer internship at a nuclear plant or national lab", "Complete your employer's plant qualification program after you're hired", "Work toward NRRPT certification if you move into radiation protection"],
+    studentOrgs: [{ name: "STEMHER Legacy", uri: "stemher-legacy" }, { name: "National Society of Black Engineers (NCCU)", uri: "nccu-national-society-of-black-engineers-2" }],
+    resources: [{ name: "American Physical Society", url: "https://www.aps.org/" }],
+    skills: ["Radiation monitoring", "Instrumentation", "Procedure compliance", "Attention to detail"],
+    trajectory: ["Nuclear Equipment Operator", "Nuclear Technician", "Senior Technician", "Licensed Reactor Operator / Supervisor"],
+  },
+  // Chemistry and Biochemistry
+  // Source: https://chemistryjobs.acs.org/ (Chemical Hygiene Officer postings); BLS parent page below
+  {
+    id: "chemical-hygiene-officer", title: "Chemical Hygiene Officer",
+    majorIds: ["chemistry-biochemistry", "environmental-earth-geographic-science"],
+    summary: "Run a lab's chemical safety program: write the chemical hygiene plan, inspect labs, train researchers, and manage hazardous waste (BLS figures are for occupational health and safety specialists).",
+    salary: { low: 55000, median: 90150, high: 134950 },
+    growthPct: 18,
+    blsUrl: "https://www.bls.gov/ooh/healthcare/occupational-health-and-safety-specialists-and-technicians.htm",
+    employers: ["University environmental health and safety offices", "Pharmaceutical and biotech companies", "Government labs", "Hospitals and clinical labs"],
+    strategies: ["Take every chemistry lab you can and learn the OSHA Laboratory Standard", "Work as a stockroom or lab safety assistant on campus", "Intern with a university or company environmental health and safety office", "Earn the National Registry of Certified Chemists' Chemical Hygiene Officer certification after a year of chemical safety experience"],
+    studentOrgs: [{ name: "American Chemical Society (NCCU Chapter)", uri: "american-chemical-society-nccu-chapter" }, { name: "NOBCChE (Black Chemists and Chemical Engineers), NCCU", uri: "nccu_nobcche-national-organization-for-the-professional-advancement-of-black-chemists-and-chemical-engineers" }],
+    resources: [{ name: "American Chemical Society", url: "https://www.acs.org/careers.html" }],
+    skills: ["Chemical safety", "Regulations", "Training others", "Inspection"],
+    trajectory: ["Lab Safety Assistant", "Chemical Hygiene Officer", "EHS Manager", "Director of Environmental Health and Safety"],
+  },
+  // Mathematics
+  // Source: https://www.onetonline.org/link/summary/15-2021.00 (reported title "Cryptographer"); BLS parent page below
+  {
+    id: "cryptographer", title: "Cryptographer",
+    majorIds: ["mathematics", "computer-information-sciences"],
+    summary: "Use number theory and abstract algebra to design and break the codes that protect data and communications (BLS figures are for mathematicians).",
+    salary: { low: 69240, median: 126710, high: 195190 },
+    growthPct: 1,
+    blsUrl: "https://www.bls.gov/ooh/math/mathematicians-and-statisticians.htm",
+    employers: ["National Security Agency and intelligence agencies", "Defense contractors", "Cybersecurity and tech companies", "Banks and payment processors"],
+    strategies: ["Take number theory, abstract algebra, and a cryptography course", "Apply to NSA math internships such as the Director's Summer Program", "Expect a security clearance process for federal jobs", "Consider a master's or PhD for research cryptography roles"],
+    studentOrgs: [{ name: "STEMHER Legacy", uri: "stemher-legacy" }, { name: "IT Eagles", uri: "it-eagles" }],
+    skills: ["Abstract algebra", "Number theory", "Programming", "Proof writing"],
+    trajectory: ["Mathematics Intern", "Cryptographic Analyst", "Cryptographer", "Senior / Principal Cryptographer"],
+  },
+  // Computer Science and Business
+  // Source: https://www.onetonline.org/link/summary/15-1252.00 (reported title "DevOps Engineer"); BLS parent page below
+  {
+    id: "devops-engineer", title: "DevOps Engineer",
+    majorIds: ["computer-information-sciences", "information-technology"],
+    summary: "Automate how software is built, tested, and released, and keep the servers and cloud systems it runs on reliable (BLS figures are for software developers).",
+    salary: { low: 82460, median: 135980, high: 214670 },
+    growthPct: 10,
+    blsUrl: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+    employers: ["Software and SaaS companies", "Banks and fintech firms", "Cloud providers", "Government IT contractors"],
+    strategies: ["Learn Linux, Git, Docker, and a CI/CD tool like GitHub Actions", "Build a GitHub project with an automated build-and-deploy pipeline", "Earn an AWS certification, then aim for the Certified Kubernetes Administrator", "Land a DevOps, cloud, or site reliability internship"],
+    studentOrgs: [{ name: "IT Eagles", uri: "it-eagles" }, { name: "STEMHER Legacy", uri: "stemher-legacy" }],
+    skills: ["Automation", "Cloud platforms", "Scripting", "Troubleshooting"],
+    trajectory: ["Junior DevOps Engineer", "DevOps Engineer", "Senior DevOps / Site Reliability Engineer", "Platform Engineering Lead"],
+  },
+  // Environmental, Earth and Geographic Science
+  // Source: https://www.onetonline.org/link/summary/19-2041.00 (reported title); federal job series GS-0028
+  {
+    id: "environmental-protection-specialist", title: "Environmental Protection Specialist",
+    majorIds: ["environmental-earth-geographic-science", "biological-biomedical-sciences"],
+    summary: "Carry out environmental laws by reviewing permits, inspecting sites, and writing environmental reviews, often for a government agency (BLS figures are for environmental scientists and specialists).",
+    salary: { low: 52520, median: 82220, high: 140010 },
+    growthPct: 6,
+    blsUrl: "https://www.bls.gov/ooh/life-physical-and-social-science/environmental-scientists-and-specialists.htm",
+    employers: ["U.S. EPA", "Department of the Interior and Army Corps of Engineers", "NC Department of Environmental Quality", "Environmental consulting firms"],
+    strategies: ["Take environmental law and policy, ecology, and GIS", "Apply for Pathways internships at the EPA or Interior through USAJOBS", "Complete the 40-hour HAZWOPER training", "Learn how NEPA environmental reviews work through a course or internship"],
+    studentOrgs: [{ name: "Campus Community Garden at NCCU", uri: "campus-community-garden-at-nccu-2" }, { name: "Biology Society", uri: "biology-society" }],
+    resources: [{ name: "Federal jobs on USAJOBS (Pathways internships)", url: "https://www.usajobs.gov/" }],
+    skills: ["Environmental regulations", "Site inspection", "Report writing", "GIS"],
+    trajectory: ["Environmental Protection Assistant", "Environmental Protection Specialist", "Senior Specialist / Team Lead", "Environmental Program Manager"],
+  },
+
+  // === Business ===
+  // Accounting
+  // Source: fund administrator job postings (Vaco, IQ-EQ, Gen II Fund Services); BLS parent page below
+  {
+    id: "fund-accountant", title: "Fund Accountant",
+    majorIds: ["accounting", "business-administration"],
+    summary: "Keep the books for mutual, hedge, or private equity funds, calculating fund values and preparing investor reports (BLS figures are for accountants and auditors).",
+    salary: { low: 56020, median: 83680, high: 144090 },
+    growthPct: 5,
+    blsUrl: "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+    employers: ["Fund administrators", "Asset managers and private equity firms", "Custody banks", "Hedge funds"],
+    strategies: ["Take investments and intermediate accounting courses", "Learn advanced Excel, including lookups and pivot tables", "Apply for a fund administration or asset management internship", "Consider the CPA: pass the exam, then use NC's 150-credit-hour route (1 year of experience) or its bachelor's-in-accounting route (2 years of experience)"],
+    studentOrgs: [{ name: "NABA (National Association of Black Accountants), NCCU", uri: "naba-inc-nccu" }, { name: "The NCCU Wealth Management Club", uri: "the-nccu-wealth-management-club" }],
+    resources: [{ name: "AICPA (American Institute of CPAs)", url: "https://www.aicpa-cima.com/" }],
+    skills: ["Fund accounting", "Reconciliation", "Excel", "Deadlines"],
+    trajectory: ["Fund Accountant", "Senior Fund Accountant", "Fund Accounting Manager", "Director of Fund Operations / Controller"],
+  },
+  // Hospitality and Tourism Administration
+  // Source: hotel asset management job postings (Hcareers, CoralTree Hospitality); BLS parent page below
+  {
+    id: "hotel-asset-manager", title: "Hotel Asset Manager",
+    majorIds: ["hospitality-tourism-administration", "business-administration", "accounting"],
+    summary: "Represent a hotel's owners, tracking its finances and its management company's performance to raise the property's value (BLS figures are for property and real estate managers).",
+    salary: { low: 41010, median: 69990, high: 139680 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/management/property-real-estate-and-community-association-managers.htm",
+    employers: ["Hotel REITs", "Hotel ownership and investment firms", "Hospitality consulting firms", "Hotel management companies"],
+    strategies: ["Take hospitality finance, real estate, and revenue management courses", "Intern in hotel finance, revenue, or an ownership group", "Build a hotel financial analysis model for your portfolio", "Work toward the Certified Hotel Asset Manager (CHAM) credential after gaining experience"],
+    studentOrgs: [{ name: "Hospitality Financial and Technology Professionals (HFTP)", url: "https://www.nccu.edu/business/student-professional-development-and-career-management/student-organizations#hospitality-financial-and-technology-professionals-hftp" }, { name: "NSMH (National Society of Minorities in Hospitality)", url: "https://www.nccu.edu/business/student-professional-development-and-career-management/student-organizations#nsmh" }],
+    skills: ["Financial analysis", "Hotel operations", "Negotiation", "Reporting"],
+    trajectory: ["Hotel Finance Analyst", "Asset Management Analyst", "Hotel Asset Manager", "Vice President of Asset Management"],
+  },
+  // Source: https://www.onetonline.org/link/summary/11-9081.00 (reported title under Lodging Managers)
+  {
+    id: "bed-and-breakfast-innkeeper", title: "Bed and Breakfast Innkeeper",
+    majorIds: ["hospitality-tourism-administration", "business-administration"],
+    summary: "Own or manage a small inn, handling bookings, breakfast, housekeeping, marketing, and the finances (BLS figures are for lodging managers).",
+    salary: { low: 40070, median: 69250, high: 128880 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/management/lodging-managers.htm",
+    employers: ["Self-employed inn owners", "Boutique inn groups", "Historic properties", "Vacation rental companies"],
+    strategies: ["Take lodging operations, hospitality marketing, and small business courses", "Work a summer at an inn or boutique hotel doing every job", "Earn the ServSafe Manager food safety certification", "Write a business plan for an inn as a class project"],
+    studentOrgs: [{ name: "NSMH (National Society of Minorities in Hospitality)", url: "https://www.nccu.edu/business/student-professional-development-and-career-management/student-organizations#nsmh" }, { name: "Student Activities Board (SAB)", uri: "student-activities-board-sab" }],
+    resources: [{ name: "ServSafe (National Restaurant Association)", url: "https://www.servsafe.com/" }],
+    skills: ["Guest service", "Small business management", "Marketing", "Cooking"],
+    trajectory: ["Inn Assistant", "Assistant Innkeeper", "Innkeeper", "Inn Owner"],
+  },
+  // Information Technology
+  // Source: https://www.onetonline.org/link/summary/15-1241.01 (reported title "Telecommunications Engineer"); BLS parent page below
+  {
+    id: "telecommunications-engineer", title: "Telecommunications Engineer",
+    majorIds: ["information-technology", "computer-information-sciences"],
+    summary: "Design and maintain voice, data, and video networks such as phone systems, fiber links, and wireless setups (BLS figures are for computer network architects).",
+    salary: { low: 79900, median: 134050, high: 202680 },
+    growthPct: 8,
+    blsUrl: "https://www.bls.gov/ooh/computer-and-information-technology/computer-network-architects.htm",
+    employers: ["Telecom carriers", "Hospitals and universities", "Government agencies and the military", "Network integrators"],
+    strategies: ["Earn CompTIA Network+, then the Cisco CCNA", "Build a home lab with routers, switches, and VoIP", "Intern with a telecom carrier or a university network team", "Consider the BICSI RCDD later for cabling and infrastructure design"],
+    studentOrgs: [{ name: "IT Eagles", uri: "it-eagles" }],
+    skills: ["Networking", "VoIP and unified communications", "Troubleshooting", "Documentation"],
+    trajectory: ["Network Technician", "Telecommunications Engineer", "Senior Network Engineer", "Telecommunications Manager"],
+  },
+  // Business Administration
+  // Source: https://www.bls.gov/ooh/management/administrative-services-managers.htm
+  {
+    id: "facilities-manager", title: "Facilities Manager",
+    majorIds: ["business-administration", "hospitality-tourism-administration"],
+    summary: "Keep an organization's buildings running safely and efficiently: maintenance, utilities, space planning, vendors, and budgets.",
+    salary: { low: 64480, median: 106660, high: 176120 },
+    growthPct: 5,
+    blsUrl: "https://www.bls.gov/ooh/management/administrative-services-managers.htm",
+    employers: ["Universities and hospitals", "Corporate campuses", "Government agencies", "Facility services firms"],
+    strategies: ["Take operations management and project management courses", "Work a student job with campus facilities or event operations", "Intern with a corporate real estate or facility services firm", "Earn IFMA's Facility Management Professional (FMP) credential"],
+    studentOrgs: [{ name: "Alpha Kappa Psi Professional Business Fraternity", uri: "alpha-kappa-psi-professional-business-fraternity-inc" }, { name: "The Business Eagle Dean's Council", uri: "the-business-eagle-deans-council" }],
+    skills: ["Operations", "Budgeting", "Vendor management", "Safety compliance"],
+    trajectory: ["Facilities Coordinator", "Assistant Facilities Manager", "Facilities Manager", "Director of Facilities"],
+  },
+
+  // === Health ===
+  // Nutrition and Dietetics
+  // Source: https://www.onetonline.org/link/summary/29-1031.00 (reported title "Renal Dietitian"); BLS parent page below
+  {
+    id: "renal-dietitian", title: "Renal Dietitian",
+    majorIds: ["nutrition-dietetics"],
+    summary: "Plan diets for people with kidney disease or on dialysis, managing protein, fluid, potassium, and phosphorus (requires the RD credential, which now includes a master's degree; BLS figures are for dietitians).",
+    salary: { low: 49090, median: 76400, high: 103720 },
+    growthPct: 8,
+    blsUrl: "https://www.bls.gov/ooh/healthcare/dietitians-and-nutritionists.htm",
+    employers: ["Outpatient dialysis companies", "Hospital nephrology units", "Kidney transplant centers", "VA medical centers"],
+    strategies: ["Take medical nutrition therapy and biochemistry courses", "Volunteer or shadow at a dialysis clinic", "Plan for an ACEND-accredited master's program and pass the CDR registration exam", "Work toward the Board Certified Specialist in Renal Nutrition (CSR) credential"],
+    studentOrgs: [{ name: "Harmony in Health", uri: "harmony-in-health-2" }],
+    resources: [{ name: "Commission on Dietetic Registration", url: "https://www.cdrnet.org/" }],
+    skills: ["Renal nutrition", "Lab value interpretation", "Patient counseling", "Care team collaboration"],
+    trajectory: ["Dietetic Intern", "Renal Dietitian", "Senior / Lead Dietitian", "Clinical Nutrition Manager"],
+  },
+  // Health Administration
+  // Source: hospital revenue cycle job postings (Johns Hopkins, SUNY Upstate, Raleigh NC); BLS parent page below
+  {
+    id: "revenue-cycle-manager", title: "Revenue Cycle Manager",
+    majorIds: ["health-administration", "accounting"],
+    summary: "Run a hospital's or practice's billing process, from registration through insurance claims, denials, and collections (BLS figures are for medical and health services managers).",
+    salary: { low: 73390, median: 123860, high: 224340 },
+    growthPct: 24,
+    blsUrl: "https://www.bls.gov/ooh/management/medical-and-health-services-managers.htm",
+    employers: ["Hospital systems", "Physician group practices", "Revenue cycle outsourcing firms", "Academic medical centers"],
+    strategies: ["Take health care finance and medical billing and coding courses", "Work as a patient access or billing representative while in school", "Earn HFMA's Certified Revenue Cycle Representative (CRCR) as a student", "Intern in a hospital patient financial services department"],
+    studentOrgs: [{ name: "The Business Eagle Dean's Council", uri: "the-business-eagle-deans-council" }, { name: "Harmony in Health", uri: "harmony-in-health-2" }],
+    skills: ["Medical billing", "Insurance rules", "Data analysis", "Team leadership"],
+    trajectory: ["Revenue Cycle Analyst", "Revenue Cycle Supervisor", "Revenue Cycle Manager", "Director of Revenue Cycle"],
+  },
+  // Pharmaceutical Sciences
+  // Source: https://www.onetonline.org/link/summary/29-1051.00 (reported title "Pharmacy Informaticist"); BLS parent page below
+  {
+    id: "pharmacy-informaticist", title: "Pharmacy Informaticist",
+    majorIds: ["pharmaceutical-sciences", "information-technology"],
+    summary: "Build and maintain the medication parts of electronic health records, dispensing machines, and drug databases (requires a Doctor of Pharmacy degree and a state license; BLS figures are for pharmacists).",
+    salary: { low: 99290, median: 140910, high: 174230 },
+    growthPct: 5,
+    blsUrl: "https://www.bls.gov/ooh/healthcare/pharmacists.htm",
+    employers: ["Hospital systems", "Electronic health record vendors", "Pharmacy automation companies", "Academic medical centers"],
+    strategies: ["Take a database or health informatics elective alongside pharmacy prerequisites", "Plan for a Doctor of Pharmacy (PharmD) program and the NAPLEX licensing exam", "After pharmacy school, complete a PGY1 residency, then a PGY2 pharmacy informatics residency (or a combined PGY1/PGY2 program)", "Work as a pharmacy technician to learn hospital pharmacy systems"],
+    studentOrgs: [{ name: "International Society of Pharmaceutical Engineering", uri: "international-society-of-pharmaceutical-engineering" }],
+    resources: [{ name: "Pharmacy Opportunities Network (PharmON)", url: "https://pharmon.careerwebsite.com/" }],
+    skills: ["Pharmacology", "EHR systems", "Data analysis", "Medication safety"],
+    trajectory: ["Pharmacy Resident", "Pharmacy Informatics Pharmacist", "Informatics Manager", "Director of Pharmacy Informatics"],
+  },
+  // Public Health Education
+  // Source: Certification Board of Infection Control and Epidemiology eligibility guidelines; BLS parent page below
+  {
+    id: "infection-preventionist", title: "Infection Preventionist",
+    majorIds: ["public-health-education", "nursing"],
+    summary: "Track infections in hospitals and nursing homes and set policies to stop them from spreading (an MPH or RN license is usually expected; BLS figures are for epidemiologists).",
+    salary: { low: 61270, median: 87220, high: 138800 },
+    growthPct: 19,
+    blsUrl: "https://www.bls.gov/ooh/life-physical-and-social-science/epidemiologists.htm",
+    employers: ["Hospitals", "Long-term care and skilled nursing facilities", "State and local health departments", "Ambulatory surgery centers"],
+    strategies: ["Take epidemiology, biostatistics, and microbiology", "Intern with a hospital infection prevention department or health department", "Earn the entry-level a-IPC credential from CBIC", "Consider an MPH, then the CIC certification after a year in the field"],
+    studentOrgs: [{ name: "Eta Sigma Gamma (Gamma Phi Chapter)", uri: "eta-sigma-gamma-gamma-phi-chapter" }, { name: "Society of Future Health Educators (SOFHE)", uri: "society-of-future-health-educators-sofhe-2" }],
+    resources: [{ name: "Society for Public Health Education (SOPHE)", url: "https://www.sophe.org/" }],
+    skills: ["Surveillance", "Data analysis", "Policy writing", "Staff education"],
+    trajectory: ["Infection Prevention Associate", "Infection Preventionist", "Senior Infection Preventionist", "Infection Prevention Program Director"],
+  },
+  // Kinesiology and Recreation Administration
+  // Source: https://www.bls.gov/careeroutlook/2014/youre-a-what/kinesiotherapist.htm; BLS parent page below
+  {
+    id: "kinesiotherapist", title: "Kinesiotherapist",
+    majorIds: ["kinesiology-recreation-administration"],
+    summary: "Use therapeutic exercise and reconditioning to help patients, especially veterans, regain strength and mobility (BLS counts kinesiotherapists with exercise physiologists).",
+    salary: { low: 42760, median: 59460, high: 80560 },
+    growthPct: 13,
+    blsUrl: "https://www.bls.gov/ooh/healthcare/exercise-physiologists.htm",
+    employers: ["VA medical centers", "Rehabilitation hospitals", "Outpatient clinics", "University wellness programs"],
+    strategies: ["Take exercise physiology, biomechanics, and therapeutic exercise courses", "Shadow a kinesiotherapist at a VA medical center", "Plan for a COPS-KT/CAAHEP-accredited kinesiotherapy program or VA kinesiotherapy training, which the RKT exam requires", "Complete 1,000 clinical hours supervised by a Registered Kinesiotherapist, then earn the RKT certification"],
+    studentOrgs: [{ name: "K.A.R.M.A. Kinesiology and Recreation Members Association", uri: "k-a-r-m-a-kinesiology-and-recreation-members-association-3" }, { name: "Harmony in Health", uri: "harmony-in-health-2" }],
+    skills: ["Exercise prescription", "Patient assessment", "Rehabilitation", "Motivation"],
+    trajectory: ["Kinesiotherapy Intern", "Kinesiotherapist", "Senior Kinesiotherapist", "Rehabilitation Program Manager"],
+  },
+
+  // === Social Science ===
+  // Political Science
+  // Source: https://sites.ncleg.gov/frd/current-openings/ (NC General Assembly Fiscal Research Division); BLS parent page below
+  {
+    id: "legislative-fiscal-analyst", title: "Legislative Fiscal Analyst",
+    majorIds: ["political-science", "behavioral-social-sciences"],
+    summary: "Analyze the state budget and estimate what proposed bills would cost, as nonpartisan staff for lawmakers (BLS figures are for budget analysts).",
+    salary: { low: 62250, median: 91640, high: 136660 },
+    growthPct: 2,
+    blsUrl: "https://www.bls.gov/ooh/business-and-financial/budget-analysts.htm",
+    employers: ["State legislative fiscal offices", "Congressional Budget Office and committees", "Governors' budget offices", "County and city budget departments"],
+    strategies: ["Take public finance, statistics, and economics courses", "Apply for the NC General Assembly's Legislative Internship Program, then the Fiscal Research Division's graduate internship if you pursue an MPP or MPA", "Build strong Excel skills for budget modeling", "Consider an MPP or MPA, which many fiscal analysts hold"],
+    studentOrgs: [{ name: "Political Science Club", uri: "north-carolina-central-university-political-science-club" }, { name: "Students in Public Service (SIPS)", uri: "students-in-public-service-sips" }],
+    skills: ["Budget analysis", "Excel modeling", "Policy research", "Clear writing"],
+    trajectory: ["Fiscal Analyst I", "Fiscal Analyst", "Senior Fiscal Analyst", "Fiscal Research Director"],
+  },
+  // Behavioral and Social Sciences
+  // Source: https://www.bls.gov/ooh/management/human-resources-managers.htm
+  {
+    id: "human-resources-manager", title: "Human Resources Manager",
+    majorIds: ["behavioral-social-sciences", "psychology", "business-administration"],
+    summary: "Lead an organization's hiring, employee relations, benefits, and HR policy, usually after several years as an HR specialist.",
+    salary: { low: 88200, median: 149280, high: 267810 },
+    growthPct: 6,
+    blsUrl: "https://www.bls.gov/ooh/management/human-resources-managers.htm",
+    employers: ["Corporations", "Hospitals", "Universities", "Government agencies"],
+    strategies: ["Take organizational behavior, employment law, and statistics courses", "Intern in an HR department", "Earn the aPHR or SHRM-CP once you're eligible", "Work as an HR generalist or specialist for several years first"],
+    studentOrgs: [{ name: "Students in Public Service (SIPS)", uri: "students-in-public-service-sips" }, { name: "The Nixon Thorpe Psychology Club", uri: "the-nixon-thorpe-psychology-club" }],
+    resources: [{ name: "SHRM (Society for Human Resource Management)", url: "https://www.shrm.org/" }],
+    skills: ["Employee relations", "Employment law", "Leadership", "Conflict resolution"],
+    trajectory: ["HR Assistant", "HR Generalist", "Human Resources Manager", "Vice President of Human Resources"],
+  },
+  // Criminal Justice
+  // Source: https://nasro.org/training/training-courses/ (NASRO Basic SRO Course); BLS parent page below
+  {
+    id: "school-resource-officer", title: "School Resource Officer",
+    majorIds: ["criminal-justice"],
+    summary: "Work as a sworn police officer assigned to a school, keeping the campus safe and mentoring students (BLS figures are for police and detectives).",
+    salary: { low: 48160, median: 77310, high: 121600 },
+    growthPct: 3,
+    blsUrl: "https://www.bls.gov/ooh/protective-service/police-and-detectives.htm",
+    employers: ["Municipal police departments", "County sheriff's offices", "School district police departments", "Campus police at charter networks"],
+    strategies: ["Take juvenile justice and adolescent development courses", "Mentor or volunteer with youth programs", "Complete NC Basic Law Enforcement Training (BLET) and earn sworn certification", "Complete the NC Justice Academy's 40-hour Basic School Resource Officer course within a year of assignment"],
+    studentOrgs: [{ name: "Criminal Justice Ambassadors Club", uri: "criminal-justice-ambassdors-club" }, { name: "National Association of Blacks in Criminal Justice", uri: "national-association-of-blacks-in-criminal-justice-2" }],
+    resources: [{ name: "NOBLE (National Organization of Black Law Enforcement Executives)", url: "https://noblenational.org/" }],
+    skills: ["Youth engagement", "De-escalation", "Safety planning", "Communication"],
+    trajectory: ["Patrol Officer", "School Resource Officer", "SRO Supervisor", "Youth Services Commander"],
+  },
+  // Social Work
+  // Source: Durham County DSS posting, Social Worker III (Adult Protective Services); BLS parent page below
+  {
+    id: "adult-protective-services-social-worker", title: "Adult Protective Services Social Worker",
+    majorIds: ["social-work", "behavioral-social-sciences"],
+    summary: "Investigate reports of abuse, neglect, or exploitation of older and disabled adults and arrange services to protect them (BLS figures are for social workers).",
+    salary: { low: 42790, median: 61780, high: 100090 },
+    growthPct: 6,
+    blsUrl: "https://www.bls.gov/ooh/community-and-social-service/social-workers.htm",
+    employers: ["County departments of social services", "NC DHHS Division of Social Services (Adult Services)", "Area agencies on aging", "Guardianship programs"],
+    strategies: ["Take aging, disability, and family systems courses", "Complete your BSW field placement in a county DSS adult services unit", "Volunteer with a senior center or long-term care ombudsman program", "Complete NC's required APS training modules after hire"],
+    studentOrgs: [{ name: "Social Work Society", uri: "social-work-society-2" }, { name: "Students in Public Service (SIPS)", uri: "students-in-public-service-sips" }],
+    resources: [{ name: "National Council on Aging", url: "https://www.ncoa.org/" }],
+    skills: ["Investigation", "Risk assessment", "Documentation", "Advocacy"],
+    trajectory: ["Adult Services Social Worker", "APS Social Worker", "Senior APS Social Worker", "Adult Services Supervisor"],
+  },
+  // Psychology
+  // Source: https://www.onetonline.org/link/summary/29-1223.00 (Psychiatrists); BLS parent page below
+  {
+    id: "psychiatrist", title: "Psychiatrist",
+    majorIds: ["psychology", "biological-biomedical-sciences"],
+    summary: "Diagnose and treat mental illness as a medical doctor, including prescribing medication (requires medical school, a psychiatry residency, and a state license; BLS figures are for physicians).",
+    salary: { low: 76560, median: 275930, high: 488320 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm",
+    employers: ["Hospitals and psychiatric hospitals", "Community mental health centers", "VA medical centers", "Private practices and telepsychiatry companies"],
+    strategies: ["Complete pre-med science courses alongside your psychology major", "Volunteer or work as a behavioral health technician", "Plan for medical school and take the MCAT", "Join faculty research in clinical or biological psychology"],
+    studentOrgs: [{ name: "The Nixon Thorpe Psychology Club", uri: "the-nixon-thorpe-psychology-club" }, { name: "NAMI Eagles", uri: "nami-eagles-national-alliance-on-mental-illness-at-north-carolina-central-university" }],
+    resources: [{ name: "Taking the MCAT (AAMC)", url: "https://students-residents.aamc.org/taking-mcat-exam/take-mcat-exam" }],
+    skills: ["Diagnosis", "Psychopharmacology", "Therapy", "Empathy"],
+    trajectory: ["Medical Student", "Psychiatry Resident", "Psychiatrist", "Medical Director / Department Chair"],
+  },
+
+  // === Media ===
+  // Mass Communication
+  // Source: https://www.onetonline.org/link/summary/27-2012.05 (Media Technical Directors/Managers); BLS parent page below
+  {
+    id: "broadcast-technical-director", title: "Broadcast Technical Director",
+    majorIds: ["mass-communication", "theatre"],
+    summary: "Run the video switcher in a TV control room, cueing cameras, graphics, and video feeds during live newscasts and events (BLS figures are for producers and directors).",
+    salary: { low: 45780, median: 90360, high: 198540 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/entertainment-and-sports/producers-and-directors.htm",
+    employers: ["Local TV news stations", "Broadcast and cable networks", "Sports production companies", "Church and university live-stream studios"],
+    strategies: ["Run the switcher for Central News or campus live streams", "Apply for an Emma Bowen Foundation paid media internship", "Work as a production assistant or master control operator first", "Consider the Society of Broadcast Engineers' Certified Television Operator (CTO) credential"],
+    studentOrgs: [{ name: "Central News", uri: "central-news" }, { name: "Nineteen10 Film Alliance", uri: "nineteen10-film-alliance-2" }],
+    skills: ["Video switching", "Live timing", "Teamwork", "Calm under pressure"],
+    trajectory: ["Production Assistant", "Technical Director", "Senior Director", "Production Manager"],
+  },
+  // Source: https://www.onetonline.org/link/summary/27-2012.03 (Media Programming Directors); BLS parent page below
+  {
+    id: "radio-tv-program-director", title: "Radio and TV Program Director",
+    majorIds: ["mass-communication", "music"],
+    summary: "Decide what a radio or TV station airs and when, manage on-air and production staff, and use ratings to shape the schedule (BLS figures are for producers and directors).",
+    salary: { low: 45780, median: 90360, high: 198540 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/entertainment-and-sports/producers-and-directors.htm",
+    employers: ["Commercial radio groups", "Public radio and TV stations", "Cable and streaming channels", "College and community stations"],
+    strategies: ["Volunteer or work at WNCU 90.7 FM, NCCU's public radio station", "Intern at a radio group or public media station", "Learn audience ratings data and scheduling software", "Work up from producer, announcer, or music director roles"],
+    studentOrgs: [{ name: "Central News", uri: "central-news" }, { name: "National Association of Black Journalists", uri: "national-association-of-black-journalist-2" }],
+    skills: ["Programming strategy", "Audience research", "Staff management", "Music and content knowledge"],
+    trajectory: ["Board Operator / Producer", "Assistant Program Director", "Program Director", "Operations Manager / General Manager"],
+  },
+  // Source: https://www.onetonline.org/link/summary/27-2012.03 (reported title "News Director"); BLS parent page below
+  {
+    id: "news-director", title: "News Director",
+    majorIds: ["mass-communication"],
+    summary: "Lead a station's newsroom: set coverage priorities, manage reporters, anchors, and producers, and answer for ethics and ratings (BLS figures are for producers and directors).",
+    salary: { low: 45780, median: 90360, high: 198540 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/entertainment-and-sports/producers-and-directors.htm",
+    employers: ["Local TV stations", "Public radio newsrooms", "Cable news networks", "Digital news outlets"],
+    strategies: ["Hold an editor or producer role at Central News or The Campus Echo", "Enter the RTDNA Student Murrow Awards with your best work", "Intern in a TV newsroom and learn every desk", "Plan on years as a reporter or producer before leading a newsroom"],
+    studentOrgs: [{ name: "Central News", uri: "central-news" }, { name: "National Association of Black Journalists", uri: "national-association-of-black-journalist-2" }],
+    skills: ["News judgment", "Leadership", "Media ethics", "Budgeting"],
+    trajectory: ["Producer", "Executive Producer", "Assistant News Director", "News Director"],
+  },
+  // Source: https://www.onetonline.org/link/summary/27-3023.00 (reported title "Multimedia Journalist"); BLS parent page below
+  {
+    id: "multimedia-journalist", title: "Multimedia Journalist",
+    majorIds: ["mass-communication"],
+    summary: "Report, shoot, write, and edit your own stories for TV, web, and social media as a one-person crew (BLS figures are for reporters).",
+    salary: { low: 36240, median: 62200, high: 144140 },
+    growthPct: -6,
+    blsUrl: "https://www.bls.gov/ooh/media-and-communication/reporters-correspondents-and-broadcast-news-analysts.htm",
+    employers: ["Local TV stations", "Digital-first news outlets", "Newspaper video teams", "Public media"],
+    strategies: ["Shoot, write, and edit complete packages for Central News", "Build a reel and a website of your published stories", "Intern at a TV station, ideally shooting your own stories", "Apply to small-market stations, the usual first stop"],
+    studentOrgs: [{ name: "Central News", uri: "central-news" }, { name: "National Association of Black Journalists", uri: "national-association-of-black-journalist-2" }],
+    skills: ["Video shooting", "Editing", "News writing", "On-camera delivery"],
+    trajectory: ["Multimedia Journalist", "Reporter / Anchor", "Senior Reporter", "Executive Producer / News Manager"],
+  },
+  // Source: https://www.bls.gov/ooh/media-and-communication/editors.htm
+  {
+    id: "copy-editor", title: "Copy Editor",
+    majorIds: ["mass-communication", "language-and-literature"],
+    summary: "Check stories for grammar, style, facts, and fairness and write headlines before anything is published (BLS figures are for editors).",
+    salary: { low: 41250, median: 77920, high: 153700 },
+    growthPct: -1,
+    blsUrl: "https://www.bls.gov/ooh/media-and-communication/editors.htm",
+    employers: ["Newspapers and news sites", "Magazines and book publishers", "Marketing and content agencies", "Corporate and government communications offices"],
+    strategies: ["Copy edit for The Campus Echo", "Master AP style and take an editing course", "Earn the Poynter ACES Introductory Certificate in Editing", "Apply for an editing internship at a newsroom or publisher"],
+    studentOrgs: [{ name: "The Campus Echo", uri: "the-campus-echo" }, { name: "Her Campus", uri: "her-campus" }],
+    skills: ["AP style", "Grammar", "Fact-checking", "Headline writing"],
+    trajectory: ["Copy Editor", "Senior Copy Editor", "Copy Chief", "Managing Editor"],
+  },
+
+  // === Arts ===
+  // Theatre
+  // Source: https://www.onetonline.org/link/summary/25-1121.00 (reported title "Theater Professor"); BLS parent page below
+  {
+    id: "theatre-professor", title: "Theatre Professor",
+    majorIds: ["theatre"],
+    summary: "Teach acting, directing, design, or theatre history at a college and direct or design its productions (a master's degree, usually an MFA, is required; BLS figures are for postsecondary teachers).",
+    salary: { low: 49540, median: 85330, high: 203580 },
+    growthPct: 7,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+    employers: ["Universities including HBCUs", "Community colleges", "Performing arts conservatories", "Liberal arts colleges"],
+    strategies: ["Take on lead roles or design positions in NCCU productions", "Assist a faculty director or designer", "Present work at the Kennedy Center American College Theater Festival", "Plan for an MFA in acting, directing, or design"],
+    studentOrgs: [{ name: "Alpha Psi Omega", uri: "alpha-psi-omega" }],
+    skills: ["Teaching", "Directing or design", "Mentoring", "Production management"],
+    trajectory: ["Graduate Teaching Assistant", "Assistant Professor", "Associate Professor", "Professor / Department Chair"],
+  },
+  // Source: https://www.onetonline.org/link/summary/27-1027.00 (reported title "Projection Designer"); set and exhibit designers have no OOH profile
+  {
+    id: "projection-designer", title: "Projection Designer",
+    majorIds: ["theatre", "art-and-design"],
+    summary: "Design the video and projected images in a stage production, from creating content to setting up projectors and media servers.",
+    employers: ["Regional and Broadway theatres", "Opera and dance companies", "Concert tours and live events", "Theme parks and immersive attractions"],
+    strategies: ["Work on projections or video for NCCU theatre and dance productions", "Learn QLab, After Effects, and a media server like Watchout", "Build a portfolio with production photos and video clips", "Enter USITT's design competitions and showcases"],
+    studentOrgs: [{ name: "Alpha Psi Omega", uri: "alpha-psi-omega" }, { name: "Nineteen10 Film Alliance", uri: "nineteen10-film-alliance-2" }],
+    skills: ["Video design", "Media servers", "Animation", "Collaboration"],
+    trajectory: ["Projection Programmer", "Associate Projection Designer", "Projection Designer", "Resident Video / Media Designer"],
+  },
+  // Music
+  // Source: https://www.onetonline.org/link/summary/25-1121.00 (reported title "Music Professor"); BLS parent page below
+  {
+    id: "music-professor", title: "Music Professor",
+    majorIds: ["music"],
+    summary: "Teach performance, theory, or music history at a college and often lead ensembles or private lessons (a master's degree is required, and a DMA or PhD for most tenure-track jobs; BLS figures are for postsecondary teachers).",
+    salary: { low: 49540, median: 85330, high: 203580 },
+    growthPct: 7,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+    employers: ["Universities including HBCUs", "Community colleges", "Conservatories", "Liberal arts colleges"],
+    strategies: ["Teach private lessons or tutor music theory", "Perform in recitals and ensembles every semester", "Plan for a master's in performance, theory, or music history", "Look for graduate assistantships that include teaching"],
+    studentOrgs: [{ name: "Phi Mu Alpha Sinfonia (Rho Beta colony)", uri: "the-colony-of-the-rho-beta-chapter-of-phi-mu-alpha-sinfonia-fraternity-of-america-incorporated" }, { name: "Kappa Kappa Psi, National Honorary Band Fraternity", uri: "kappa-kappa-psi-national-honorary-band-fraternity-inc-2" }],
+    skills: ["Teaching", "Performance", "Music theory", "Ensemble leadership"],
+    trajectory: ["Graduate Teaching Assistant", "Assistant Professor", "Associate Professor", "Professor / Director of Bands"],
+  },
+  // Source: Guild of Music Supervisors, "What is a music supervisor"; no matching OOH page
+  {
+    id: "music-supervisor", title: "Music Supervisor",
+    majorIds: ["music", "mass-communication"],
+    summary: "Choose and license the songs for films, TV shows, ads, and games, negotiating with labels and publishers within a music budget.",
+    employers: ["Film and TV studios", "Streaming services", "Advertising agencies and brands", "Video game publishers"],
+    strategies: ["Learn music licensing, publishing, and sync rights", "Intern with a music supervisor, publisher, or licensing company", "Build playlists that match scenes to show your taste", "Start as a music licensing coordinator or assistant"],
+    studentOrgs: [{ name: "The Record Room", uri: "the-record-room" }, { name: "Star Status Sound", uri: "star-status-sound" }],
+    resources: [{ name: "Majoring in Music: Careers for music business majors", url: "https://majoringinmusic.com/careers-for-music-business-majors/" }],
+    skills: ["Music knowledge", "Licensing", "Negotiation", "Budgeting"],
+    trajectory: ["Music Clearance Assistant", "Music Coordinator", "Music Supervisor", "Head of Music"],
+  },
+  // Art and Design
+  // Source: https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm (notes product packaging specialists)
+  {
+    id: "packaging-designer", title: "Packaging Designer",
+    majorIds: ["art-and-design"],
+    summary: "Design the graphics and structure of product boxes, labels, and displays so they protect the product and stand out on the shelf (BLS figures are for graphic designers).",
+    salary: { low: 39520, median: 62960, high: 104910 },
+    growthPct: -2,
+    blsUrl: "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+    employers: ["Consumer goods brands", "Packaging design agencies", "Packaging manufacturers", "Retailers' private-label teams"],
+    strategies: ["Take typography, 3D design, and Adobe Illustrator courses", "Design and prototype packaging for a real or class product", "Build a portfolio that shows both flat art and finished mockups", "Apply for in-house design internships at consumer brands"],
+    studentOrgs: [{ name: "Eagle Pride Amplified Photography Organization (EPAPO)", uri: "eagle-pride-amplified-photography-organization-epapo" }, { name: "Eagle Fashion Institute", uri: "eagle-fashion-institute" }],
+    skills: ["Brand design", "Structural design", "Print production", "Adobe Illustrator"],
+    trajectory: ["Junior Packaging Designer", "Packaging Designer", "Senior Designer", "Creative Director"],
+  },
+
+  // === Humanities ===
+  // History
+  // Source: NC Division of State Historic Sites site manager postings; BLS parent page below
+  {
+    id: "historic-site-manager", title: "Historic Site Manager",
+    majorIds: ["history", "interdisciplinary-studies"],
+    summary: "Run a historic site day to day, including staff, buildings, budget, and visitor tours and programs (BLS figures are for archivists, curators, and museum workers).",
+    salary: { low: 37030, median: 60330, high: 101400 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/curators-museum-technicians-and-conservators.htm",
+    employers: ["NC Division of State Historic Sites", "County and city historic sites", "National Park Service", "Historic house museums and foundations"],
+    strategies: ["Take NC history and public history courses", "Work seasonal interpreter jobs at a state historic site", "Intern with a museum or historic site", "Learn basic budgeting and volunteer management"],
+    studentOrgs: [{ name: "Earlie Endris Thorpe Historical Society", uri: "earlie-endris-thorpe-historical-society" }],
+    resources: [{ name: "American Alliance of Museums", url: "https://www.aam-us.org/" }],
+    skills: ["Historical interpretation", "Site operations", "Staff leadership", "Community outreach"],
+    trajectory: ["Historic Interpreter", "Assistant Site Manager", "Historic Site Manager", "Regional Supervisor of Historic Sites"],
+  },
+  // Source: university advancement job postings (Florida State, University of Rochester); BLS parent page below
+  {
+    id: "prospect-research-analyst", title: "Prospect Research Analyst",
+    majorIds: ["history", "language-and-literature", "interdisciplinary-studies"],
+    summary: "Research possible major donors, including their giving history and ties to the organization, and write profiles fundraisers use (BLS figures are for fundraisers).",
+    salary: { low: 46630, median: 72550, high: 115820 },
+    growthPct: 6,
+    blsUrl: "https://www.bls.gov/ooh/business-and-financial/fundraisers.htm",
+    employers: ["University advancement offices", "Hospital foundations", "Large nonprofits", "Fundraising consulting firms"],
+    strategies: ["Take research methods and writing-intensive history courses", "Work as a student caller or assistant in a university advancement office", "Learn public records research and donor databases", "Attend Apra trainings for new prospect researchers"],
+    studentOrgs: [{ name: "Earlie Endris Thorpe Historical Society", uri: "earlie-endris-thorpe-historical-society" }],
+    resources: [{ name: "Association of Fundraising Professionals", url: "https://afpglobal.org/" }],
+    skills: ["Research", "Writing profiles", "Discretion", "Data analysis"],
+    trajectory: ["Research Assistant", "Prospect Research Analyst", "Senior Prospect Researcher", "Director of Prospect Development"],
+  },
+  // Language and Literature
+  // Source: government contractor proposal writer postings; BLS parent page below
+  {
+    id: "proposal-writer", title: "Proposal Writer",
+    majorIds: ["language-and-literature", "interdisciplinary-studies"],
+    summary: "Write and edit the proposals companies submit to win government and business contracts, following each request's rules and deadlines (BLS figures are for technical writers).",
+    salary: { low: 57440, median: 90390, high: 145270 },
+    growthPct: 1,
+    blsUrl: "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+    employers: ["Federal government contractors", "Engineering and construction firms", "IT services companies", "Health care and consulting firms"],
+    strategies: ["Take professional and technical writing courses", "Build a portfolio of persuasive and technical writing samples", "Intern with a contractor's business development or proposal team", "Earn the APMP Foundation certification"],
+    studentOrgs: [{ name: "The Readers' Lounge", uri: "the-readers-lounge-3" }],
+    skills: ["Persuasive writing", "Editing", "Deadline management", "Following requirements"],
+    trajectory: ["Proposal Coordinator", "Proposal Writer", "Senior Proposal Writer", "Proposal Manager"],
+  },
+  // Source: FBI language analyst career path and USAJOBS postings; BLS parent page below
+  {
+    id: "language-analyst", title: "Language Analyst",
+    majorIds: ["language-and-literature", "criminal-justice"],
+    summary: "Translate and summarize foreign-language audio and documents for federal investigations and intelligence work (requires professional-level proficiency in a foreign language and English, U.S. citizenship, and a Top Secret clearance; BLS figures are for interpreters and translators).",
+    salary: { low: 37070, median: 60170, high: 103660 },
+    growthPct: 2,
+    blsUrl: "https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm",
+    employers: ["FBI", "Intelligence and defense agencies", "Federal contractors", "State and local law enforcement"],
+    strategies: ["Reach advanced Spanish through coursework and study abroad", "Practice translating audio and documents, not just reading", "Prepare for the FBI Foreign Language Test Battery", "Expect a long security clearance process before starting"],
+    studentOrgs: [{ name: "The Readers' Lounge", uri: "the-readers-lounge-3" }],
+    resources: [{ name: "American Translators Association", url: "https://www.atanet.org/" }],
+    skills: ["Translation", "Listening comprehension", "Cultural context", "Discretion"],
+    trajectory: ["Contract Linguist", "Language Analyst", "Senior Language Analyst", "Language Program Manager"],
+  },
+  // Interdisciplinary Studies
+  // Source: NAFSA job registry and university education abroad advisor postings; BLS parent page below
+  {
+    id: "education-abroad-advisor", title: "Education Abroad Advisor",
+    majorIds: ["interdisciplinary-studies", "language-and-literature"],
+    summary: "Help college students choose, apply for, and prepare for study abroad, and work with partner schools overseas (BLS figures are for school and career counselors and advisors).",
+    salary: { low: 45020, median: 64330, high: 104770 },
+    growthPct: 3,
+    blsUrl: "https://www.bls.gov/ooh/community-and-social-service/school-and-career-counselors.htm",
+    employers: ["University global education offices", "Study abroad program providers", "Community colleges", "Exchange nonprofits"],
+    strategies: ["Study abroad yourself and keep a record of what you learned", "Work as a peer advisor in the study abroad office", "Learn a second language to an advanced level", "Consider a master's in higher education or international education"],
+    studentOrgs: [{ name: "Students in Public Service (SIPS)", uri: "students-in-public-service-sips" }],
+    resources: [{ name: "Peace Corps", url: "https://www.peacecorps.gov/" }],
+    skills: ["Advising", "Cross-cultural communication", "Program logistics", "Risk management"],
+    trajectory: ["Peer Advisor", "Education Abroad Advisor", "Assistant Director of Global Education", "Director of Study Abroad"],
+  },
+
+  // === Education ===
+  // Early Childhood Education
+  // Source: American Montessori Society, becoming a Montessori educator; BLS parent page below
+  {
+    id: "montessori-teacher", title: "Montessori Teacher",
+    majorIds: ["early-childhood-education", "elementary-education"],
+    summary: "Teach young children in a Montessori classroom, where mixed ages choose hands-on, self-paced work (BLS figures are for preschool teachers).",
+    salary: { low: 28990, median: 38140, high: 61390 },
+    growthPct: 4,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/preschool-teachers.htm",
+    employers: ["Private Montessori schools", "Public Montessori magnet schools", "Montessori charter schools", "Montessori infant-toddler centers"],
+    strategies: ["Observe or volunteer in a Montessori classroom", "Complete student teaching with young children", "Earn an AMS credential through a MACTE-accredited Montessori teacher program", "Add an NC teaching license to work in public Montessori schools"],
+    studentOrgs: [{ name: "Early Childhood Education & Child Development Family Relations Group", uri: "early-childhood-education-child-development-family-relations-group" }],
+    resources: [{ name: "National Association for the Education of Young Children (NAEYC)", url: "https://www.naeyc.org/" }],
+    skills: ["Observation", "Hands-on materials", "Child development", "Classroom environment"],
+    trajectory: ["Assistant Teacher", "Montessori Lead Guide", "Head of School Level", "Montessori School Director"],
+  },
+  // Source: Parents as Teachers job postings and the HHS home visiting model profile; BLS parent page below
+  {
+    id: "parent-educator", title: "Parent Educator",
+    majorIds: ["early-childhood-education", "social-work"],
+    summary: "Visit families at home to coach parents on their child's development from pregnancy to kindergarten and connect them to services (BLS figures are for social and human service assistants).",
+    salary: { low: 34200, median: 45930, high: 63290 },
+    growthPct: 7,
+    blsUrl: "https://www.bls.gov/ooh/community-and-social-service/social-and-human-service-assistants.htm",
+    employers: ["School districts", "Smart Start partnerships", "Early Head Start programs", "Family support nonprofits"],
+    strategies: ["Take infant and toddler development and family relations courses", "Complete a field placement with a home visiting program", "Learn developmental screening tools like the ASQ", "Complete Parents as Teachers model certification after hire"],
+    studentOrgs: [{ name: "Early Childhood Education & Child Development Family Relations Group", uri: "early-childhood-education-child-development-family-relations-group" }],
+    resources: [{ name: "NC DHHS Division of Child and Family Well-Being", url: "https://www.ncdhhs.gov/divisions/child-and-family-well-being" }],
+    skills: ["Family coaching", "Developmental screening", "Relationship building", "Documentation"],
+    trajectory: ["Parent Educator", "Senior Parent Educator", "Home Visiting Supervisor", "Family Support Program Director"],
+  },
+  // Middle Grades Education
+  // Source: district job postings, "AVID Elective Teacher (6th, 7th, and 8th grade)"; BLS parent page below
+  {
+    id: "avid-elective-teacher", title: "AVID Elective Teacher",
+    majorIds: ["middle-grades-education"],
+    summary: "Teach the AVID college-readiness class to middle schoolers, covering note-taking, organization, writing, and college planning (requires a teaching license; BLS figures are for middle school teachers).",
+    salary: { low: 48080, median: 64370, high: 102540 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/middle-school-teachers.htm",
+    employers: ["Public middle schools in AVID districts", "Charter schools", "High schools with AVID", "AVID Center"],
+    strategies: ["Tutor in an AVID classroom while in college", "Pass the Praxis exams for your North Carolina teaching license", "Attend AVID Summer Institute training once hired", "Mentor first-generation students through a campus program"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "TRIO Teacher Preparation Program", uri: "trio-teacher-preparation-program" }],
+    resources: [{ name: "Association for Middle Level Education (AMLE)", url: "https://www.amle.org/" }],
+    skills: ["College readiness", "Study skills teaching", "Mentoring", "Organization"],
+    trajectory: ["Classroom Teacher", "AVID Elective Teacher", "AVID Site Coordinator", "District AVID Director"],
+  },
+  // Source: NC district postings (MTSS Coordinator / Specialist); BLS parent page below
+  {
+    id: "mtss-coordinator", title: "MTSS Coordinator",
+    majorIds: ["middle-grades-education", "elementary-education"],
+    summary: "Run a school's Multi-Tiered System of Supports, tracking student data, setting up interventions, and training teachers (requires a teaching license and several years of classroom experience, and a master's is often preferred; BLS figures are for instructional coordinators).",
+    salary: { low: 47980, median: 77440, high: 121670 },
+    growthPct: 2,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/instructional-coordinators.htm",
+    employers: ["NC public school districts", "Charter networks", "NC DPI regional support teams", "Private and parochial schools"],
+    strategies: ["Learn the NC MTSS framework during student teaching", "Pass the NC licensure exams for your area (Foundations of Reading and a math test for K-6; Praxis subject tests for middle grades)", "Teach for a few years and lead your school's data team", "Consider a master's in curriculum or educational leadership"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    skills: ["Data analysis", "Intervention planning", "Coaching", "Collaboration"],
+    trajectory: ["Classroom Teacher", "Interventionist", "MTSS Coordinator", "District MTSS Director"],
+  },
+  // Elementary Education
+  // Source: Diocese of Raleigh and Lenoir County Public Schools STEM/STEAM teacher postings; BLS parent page below
+  {
+    id: "elementary-stem-teacher", title: "Elementary STEM Teacher",
+    majorIds: ["elementary-education", "middle-grades-education"],
+    summary: "Teach hands-on science, technology, engineering, and math in an elementary STEM lab, often seeing every grade on a rotation (requires a teaching license; BLS figures are for elementary teachers).",
+    salary: { low: 47960, median: 63970, high: 104340 },
+    growthPct: 0,
+    blsUrl: "https://www.bls.gov/ooh/education-training-and-library/kindergarten-and-elementary-school-teachers.htm",
+    employers: ["Public elementary schools", "STEM magnet schools", "Charter schools", "Private and parochial schools"],
+    strategies: ["Take extra math and science courses, such as Elementary Education's Math or Biology concentration", "Lead a robotics, coding, or science club for kids", "Pass North Carolina's elementary licensure tests: Pearson's NC Foundations of Reading plus a math test", "Build a portfolio of hands-on STEM lessons from student teaching"],
+    studentOrgs: [{ name: "The Future Educators of Tomorrow", uri: "the-future-educators-of-tomorrow" }, { name: "Education Majors Advisory Council", uri: "education-majors-advisory-council" }],
+    resources: [{ name: "National Science Teaching Association", url: "https://www.nsta.org/" }],
+    skills: ["Science and math teaching", "Project-based learning", "Classroom technology", "Curiosity"],
+    trajectory: ["Classroom Teacher", "STEM Teacher", "STEM Lead / Coach", "District STEM Coordinator"],
   },
 ];

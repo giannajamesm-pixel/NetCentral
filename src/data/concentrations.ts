@@ -40,7 +40,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "graphic-design-innovation", name: "Graphic Design and Innovation",
       description: "Branding, typography, and visual design for print and digital media.",
       riasec: r(1, 0, 3, 0, 1, 1), valueTags: ["creativity", "income"], interestTags: ["design", "technology", "communication"],
-      careerIds: ["graphic-designer", "art-director", "visual-communications-specialist", "ux-designer", "social-media-specialist"],
+      careerIds: ["graphic-designer", "art-director", "visual-communications-specialist", "ux-designer", "social-media-specialist", "packaging-designer"],
     },
     {
       id: "pre-architecture", name: "Pre-Architecture",
@@ -73,13 +73,13 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "writing", program: "English", name: "Writing",
       description: "Creative, professional, and technical writing.",
       riasec: r(0, 1, 3, 0, 1, 1), valueTags: ["creativity", "flexibility"], interestTags: ["writing", "communication"],
-      careerIds: ["writer-editor", "technical-writer", "grant-writer", "journalist", "digital-content-strategist", "science-writer", "public-relations-specialist", "medical-writer", "editorial-assistant", "literary-agent"],
+      careerIds: ["writer-editor", "technical-writer", "grant-writer", "journalist", "digital-content-strategist", "science-writer", "public-relations-specialist", "medical-writer", "editorial-assistant", "literary-agent", "proposal-writer"],
     },
     {
       id: "spanish", program: "Spanish", name: "Spanish (without licensure)",
       description: "Spanish language, literature, and cultures for careers that use a second language.",
       riasec: r(0, 1, 2, 2, 1, 0), valueTags: ["flexibility", "helping"], interestTags: ["languages", "communication", "people"],
-      careerIds: ["translator", "adult-education-teacher", "community-outreach-coordinator", "customs-border-protection-officer", "travel-agent", "social-human-service-assistant", "localization-specialist", "spanish-professor"],
+      careerIds: ["translator", "adult-education-teacher", "community-outreach-coordinator", "customs-border-protection-officer", "travel-agent", "social-human-service-assistant", "localization-specialist", "spanish-professor", "language-analyst"],
     },
     {
       id: "spanish-secondary-education", program: "Spanish", name: "Spanish Secondary Education (with licensure)",
@@ -94,7 +94,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "general", name: "History (general)",
       description: "U.S., African American, and world history with research and writing.",
       riasec: r(0, 3, 1, 1, 0, 1), valueTags: ["prestige", "stability"], interestTags: ["research", "writing"],
-      careerIds: ["historian", "archivist", "museum-curator", "museum-technician", "school-librarian", "policy-analyst", "legislative-aide", "attorney", "genealogist", "oral-historian", "museum-registrar", "records-manager", "cultural-resource-manager", "title-examiner"],
+      careerIds: ["historian", "archivist", "museum-curator", "museum-technician", "school-librarian", "policy-analyst", "legislative-aide", "attorney", "genealogist", "oral-historian", "museum-registrar", "records-manager", "cultural-resource-manager", "title-examiner", "historic-site-manager", "prospect-research-analyst"],
     },
     {
       id: "comprehensive-social-studies", name: "Comprehensive Social Studies",
@@ -121,7 +121,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "humanities", name: "Humanities",
       description: "Literature, philosophy, history, and the arts studied together.",
       riasec: r(0, 2, 2, 1, 0, 0), valueTags: ["creativity", "helping"], interestTags: ["writing", "research"],
-      careerIds: ["writer-editor", "archivist", "museum-curator", "grant-writer", "technical-writer", "instructional-designer", "curriculum-specialist", "student-affairs-professional", "academic-advisor"],
+      careerIds: ["writer-editor", "archivist", "museum-curator", "grant-writer", "technical-writer", "instructional-designer", "curriculum-specialist", "student-affairs-professional", "academic-advisor", "education-abroad-advisor"],
     },
     {
       id: "race-gender-class", name: "Race, Gender & Class",
@@ -141,7 +141,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "broadcast-media", name: "Broadcast Media",
       description: "TV and radio production, on-air work, and live studio broadcasting.",
       riasec: r(1, 0, 2, 0, 2, 0), valueTags: ["creativity", "prestige"], interestTags: ["communication", "technology"],
-      careerIds: ["broadcast-producer", "journalist", "digital-content-strategist", "sports-information-director", "news-anchor", "sports-broadcaster", "master-control-operator", "assignment-editor"],
+      careerIds: ["broadcast-producer", "journalist", "digital-content-strategist", "sports-information-director", "news-anchor", "sports-broadcaster", "master-control-operator", "assignment-editor", "broadcast-technical-director", "radio-tv-program-director", "news-director"],
     },
     {
       id: "digital-filmmaking", name: "Digital Filmmaking",
@@ -153,7 +153,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "journalism", name: "Journalism",
       description: "Reporting, writing, and editing news across print, digital, and broadcast.",
       riasec: r(0, 2, 2, 1, 1, 0), valueTags: ["helping", "prestige"], interestTags: ["writing", "communication", "research"],
-      careerIds: ["journalist", "writer-editor", "science-writer", "digital-content-strategist", "broadcast-producer", "sports-reporter", "data-journalist"],
+      careerIds: ["journalist", "writer-editor", "science-writer", "digital-content-strategist", "broadcast-producer", "sports-reporter", "data-journalist", "multimedia-journalist", "copy-editor"],
     },
     {
       id: "media-studies", name: "Media Studies",
@@ -186,13 +186,13 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "music-education", name: "Music Education",
       description: "Music with K-12 teacher licensure for band, choir, and general music.",
       riasec: r(0, 0, 2, 3, 0, 1), valueTags: ["helping", "stability"], interestTags: ["people", "communication"],
-      careerIds: ["music-educator", "music-director-conductor", "private-tutor", "sacred-music-director", "after-school-program-director", "curriculum-specialist"],
+      careerIds: ["music-educator", "music-director-conductor", "private-tutor", "sacred-music-director", "after-school-program-director", "curriculum-specialist", "music-professor"],
     },
     {
       id: "music-industry", name: "Music Industry",
       description: "The business of music — production, marketing, and artist management.",
       riasec: r(0, 0, 2, 0, 3, 1), valueTags: ["income", "creativity"], interestTags: ["business", "technology", "communication"],
-      careerIds: ["music-producer", "artist-manager", "music-licensing-coordinator", "sound-engineering-technician", "arts-administrator", "event-planner", "marketing-manager", "public-relations-specialist", "entrepreneur", "digital-content-strategist", "booking-agent", "tour-manager", "a-and-r-representative"],
+      careerIds: ["music-producer", "artist-manager", "music-licensing-coordinator", "sound-engineering-technician", "arts-administrator", "event-planner", "marketing-manager", "public-relations-specialist", "entrepreneur", "digital-content-strategist", "booking-agent", "tour-manager", "a-and-r-representative", "music-supervisor"],
     },
     {
       id: "vocal-performance", name: "Vocal Performance",
@@ -207,7 +207,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "general-theatre", name: "General Theatre",
       description: "A broad base in acting, directing, design, and theatre history.",
       riasec: r(1, 1, 3, 1, 1, 0), valueTags: ["creativity", "flexibility"], interestTags: ["communication", "design"],
-      careerIds: ["actor", "theatre-director", "technical-theatre-designer", "theatre-dance-teacher", "playwright", "casting-director", "drama-therapist"],
+      careerIds: ["actor", "theatre-director", "technical-theatre-designer", "theatre-dance-teacher", "playwright", "casting-director", "drama-therapist", "theatre-professor"],
     },
     {
       id: "theatre-k12-education", name: "General K-12 Education",
@@ -231,7 +231,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "technical-theatre", name: "Technical Theatre",
       description: "Lighting, sound, sets, costumes, and stage management.",
       riasec: r(3, 0, 2, 0, 0, 1), valueTags: ["creativity", "stability"], interestTags: ["building", "design", "technology"],
-      careerIds: ["technical-theatre-designer", "event-planner", "broadcast-producer", "interior-designer", "lighting-designer", "theatrical-makeup-artist"],
+      careerIds: ["technical-theatre-designer", "event-planner", "broadcast-producer", "interior-designer", "lighting-designer", "theatrical-makeup-artist", "projection-designer"],
     },
   ],
 
@@ -260,7 +260,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "acs-certified", name: "ACS Certified",
       description: "Meets American Chemical Society standards — the strongest route to chemistry jobs and PhD programs.",
       riasec: r(2, 3, 0, 0, 0, 2), valueTags: ["prestige", "income"], interestTags: ["science", "research", "numbers"],
-      careerIds: ["chemist", "industrial-chemist", "chemistry-professor", "nanotechnology-scientist", "cheminformatics-scientist", "environmental-chemist", "quality-control-analyst", "chemical-technician", "analytical-chemist", "polymer-chemist"],
+      careerIds: ["chemist", "industrial-chemist", "chemistry-professor", "nanotechnology-scientist", "cheminformatics-scientist", "environmental-chemist", "quality-control-analyst", "chemical-technician", "analytical-chemist", "polymer-chemist", "chemical-hygiene-officer"],
     },
     {
       id: "biochemistry", name: "Biochemistry",
@@ -298,7 +298,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "cema", name: "Computational and Engineering Mathematics (CEMA)",
       description: "Modeling, computing, and engineering math — the route into NCCU's 3+2 engineering program.",
       riasec: r(2, 3, 0, 0, 0, 1), valueTags: ["income", "prestige"], interestTags: ["numbers", "technology", "building"],
-      careerIds: ["algorithm-developer", "machine-learning-engineer", "software-developer", "data-scientist", "operations-research-analyst", "quantitative-analyst", "financial-engineer", "civil-engineer", "quantum-computing-researcher", "ai-research-scientist", "statistician", "economist"],
+      careerIds: ["algorithm-developer", "machine-learning-engineer", "software-developer", "data-scientist", "operations-research-analyst", "quantitative-analyst", "financial-engineer", "civil-engineer", "quantum-computing-researcher", "ai-research-scientist", "statistician", "economist", "cryptographer"],
     },
   ],
 
@@ -312,7 +312,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "engineering-physics", name: "Engineering Physics",
       description: "Physics applied to electronics, materials, and design — leads into the 3+2 engineering program.",
       riasec: r(3, 3, 0, 0, 0, 1), valueTags: ["income", "prestige"], interestTags: ["building", "science", "technology"],
-      careerIds: ["engineer", "electronics-engineer", "aerospace-engineer", "nuclear-engineer", "materials-engineer", "ot-cybersecurity-engineer", "radiation-safety-officer", "health-physicist"],
+      careerIds: ["engineer", "electronics-engineer", "aerospace-engineer", "nuclear-engineer", "materials-engineer", "ot-cybersecurity-engineer", "radiation-safety-officer", "health-physicist", "nuclear-technician"],
     },
   ],
 
@@ -321,7 +321,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "kinesiology-general", program: "Kinesiology", name: "General",
       description: "Exercise science and human movement — a common path to PT, OT, and PA school.",
       riasec: r(2, 2, 0, 2, 0, 0), valueTags: ["helping", "prestige"], interestTags: ["science", "movement"],
-      careerIds: ["exercise-physiologist", "physical-therapist", "occupational-therapist", "athletic-trainer", "physician-assistant", "chiropractor", "physician"],
+      careerIds: ["exercise-physiologist", "physical-therapist", "occupational-therapist", "athletic-trainer", "physician-assistant", "chiropractor", "physician", "kinesiotherapist"],
     },
     {
       id: "fitness-wellness", program: "Kinesiology", name: "Fitness and Wellness",
@@ -372,7 +372,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "ict", name: "Information, Communication and Technology",
       description: "Networks, systems, databases, and the IT that keeps organizations running.",
       riasec: r(2, 2, 0, 0, 1, 2), valueTags: ["stability", "income"], interestTags: ["technology", "building"],
-      careerIds: ["it-consultant", "systems-administrator", "network-operations-specialist", "technical-support-specialist", "database-administrator", "web-developer", "enterprise-architect", "technology-portfolio-manager", "knowledge-manager", "edtech-specialist", "cte-teacher", "cloud-architect"],
+      careerIds: ["it-consultant", "systems-administrator", "network-operations-specialist", "technical-support-specialist", "database-administrator", "web-developer", "enterprise-architect", "technology-portfolio-manager", "knowledge-manager", "edtech-specialist", "cte-teacher", "cloud-architect", "telecommunications-engineer"],
     },
     {
       id: "cybersecurity", name: "Cybersecurity",
@@ -423,7 +423,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "management", name: "Management",
       description: "Leading teams and running operations.",
       riasec: r(0, 0, 0, 1, 3, 2), valueTags: ["income", "prestige"], interestTags: ["leadership", "business", "people"],
-      careerIds: ["operations-manager", "director-of-operations", "business-manager", "project-manager", "management-consultant", "chief-operating-officer", "logistics-manager", "office-manager", "product-manager"],
+      careerIds: ["operations-manager", "director-of-operations", "business-manager", "project-manager", "management-consultant", "chief-operating-officer", "logistics-manager", "office-manager", "product-manager", "facilities-manager"],
     },
     {
       id: "marketing", name: "Marketing",
@@ -455,7 +455,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
     {
       id: "biology", name: "Biology", description: "Elementary licensure with depth in biology.",
       riasec: r(1, 2, 0, 3, 0, 0), valueTags: ["helping", "stability"], interestTags: ["people", "science"],
-      careerIds: ["teacher", "curriculum-specialist", "special-education-teacher", "museum-technician", "private-tutor"],
+      careerIds: ["teacher", "curriculum-specialist", "special-education-teacher", "museum-technician", "private-tutor", "elementary-stem-teacher"],
     },
     {
       id: "english-literature", name: "English Literature", description: "Elementary licensure with depth in literature.",
@@ -485,7 +485,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
     {
       id: "math", name: "Math", description: "Elementary licensure with depth in math.",
       riasec: r(0, 2, 0, 3, 0, 2), valueTags: ["helping", "stability"], interestTags: ["people", "numbers"],
-      careerIds: ["teacher", "curriculum-specialist", "private-tutor", "edtech-specialist", "educational-data-analyst", "math-coach"],
+      careerIds: ["teacher", "curriculum-specialist", "private-tutor", "edtech-specialist", "educational-data-analyst", "math-coach", "elementary-stem-teacher"],
     },
     {
       id: "french", name: "French", description: "Elementary licensure with depth in French.",
@@ -508,7 +508,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
     {
       id: "language-arts-math", name: "Language Arts & Math", description: "Licensure to teach grades 6–9 in language arts and math.",
       riasec: r(0, 1, 1, 3, 0, 2), valueTags: ["helping", "stability"], interestTags: ["people", "writing", "numbers"],
-      careerIds: ["middle-school-teacher", "english-teacher", "math-teacher", "curriculum-specialist", "private-tutor", "instructional-technology-facilitator"],
+      careerIds: ["middle-school-teacher", "english-teacher", "math-teacher", "curriculum-specialist", "private-tutor", "instructional-technology-facilitator", "mtss-coordinator"],
     },
     {
       id: "language-arts-science", name: "Language Arts & Science", description: "Licensure to teach grades 6–9 in language arts and science.",
@@ -518,7 +518,7 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
     {
       id: "language-arts-social-studies", name: "Language Arts & Social Studies", description: "Licensure to teach grades 6–9 in language arts and social studies.",
       riasec: r(0, 1, 2, 3, 0, 0), valueTags: ["helping", "stability"], interestTags: ["people", "writing", "communication"],
-      careerIds: ["middle-school-teacher", "english-teacher", "social-studies-teacher", "school-librarian", "curriculum-specialist", "dean-of-students"],
+      careerIds: ["middle-school-teacher", "english-teacher", "social-studies-teacher", "school-librarian", "curriculum-specialist", "dean-of-students", "avid-elective-teacher"],
     },
     {
       id: "math-science", name: "Math & Science", description: "Licensure to teach grades 6–9 in math and science.",
@@ -542,13 +542,13 @@ export const concentrationsByMajor: Record<string, Concentration[]> = {
       id: "birth-kindergarten", name: "Birth–Kindergarten (licensure)",
       description: "Licensure to teach children from birth through kindergarten, including children with disabilities.",
       riasec: r(0, 0, 1, 3, 0, 1), valueTags: ["helping", "stability"], interestTags: ["people"],
-      careerIds: ["preschool-teacher", "teacher", "special-education-teacher", "teaching-assistant", "childcare-center-director", "kindergarten-teacher", "early-childhood-special-education-teacher", "early-childhood-instructional-coach"],
+      careerIds: ["preschool-teacher", "teacher", "special-education-teacher", "teaching-assistant", "childcare-center-director", "kindergarten-teacher", "early-childhood-special-education-teacher", "early-childhood-instructional-coach", "montessori-teacher"],
     },
     {
       id: "child-development-family-relations", name: "Child Development and Family Relations (no licensure)",
       description: "Child development and family support for careers outside the classroom.",
       riasec: r(0, 1, 0, 3, 1, 0), valueTags: ["helping", "flexibility"], interestTags: ["people", "leadership"],
-      careerIds: ["childcare-center-director", "after-school-program-director", "child-life-specialist", "child-family-social-worker", "youth-worker", "social-human-service-assistant", "early-intervention-specialist", "head-start-family-service-worker", "child-care-licensing-consultant"],
+      careerIds: ["childcare-center-director", "after-school-program-director", "child-life-specialist", "child-family-social-worker", "youth-worker", "social-human-service-assistant", "early-intervention-specialist", "head-start-family-service-worker", "child-care-licensing-consultant", "parent-educator"],
     },
   ],
 };
