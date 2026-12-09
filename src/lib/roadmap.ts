@@ -126,6 +126,9 @@ function gradSchoolFor(career: Career, track: Track): Roadmap["gradSchool"] {
   if (/doctor of physical therapy|\bdpt\b/.test(text)) return { school: "Doctor of Physical Therapy (DPT) programs", exam: "GRE, if your programs require it" };
   if (/doctor of chiropractic/.test(text)) return { school: "Doctor of Chiropractic programs" };
   if (career.id === "pharmacist") return { school: "Doctor of Pharmacy (PharmD) programs" };
+  if (/dental school/.test(text)) return { school: "dental school (DDS or DMD)", exam: "DAT (Dental Admission Test)" };
+  if (/optometry school/.test(text)) return { school: "optometry school (OD)", exam: "OAT (Optometry Admission Test)" };
+  if (/veterinary school/.test(text)) return { school: "veterinary school (DVM)", exam: "GRE, if your programs require it" };
   if (/occupational therapy/.test(text)) return { school: "occupational therapy graduate programs", exam: "GRE, if your programs require it" };
   if (/phd|doctorate|doctoral/.test(text)) return { school: "PhD programs", exam: "GRE, if your programs require it" };
   if (/master's/.test(summary) && /required/.test(summary)) return { school: "master's programs", exam: "GRE, if your programs require it" };
