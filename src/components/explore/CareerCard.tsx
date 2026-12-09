@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useState } from "react";
-import { outlookDescription, outlookLabel } from "@/data/careers";
+import { outlookDescription, outlookLabel } from "@/lib/outlook";
 import { FORAGE_URL, simulationsFor } from "@/data/simulations";
 import { Career } from "@/lib/types";
 

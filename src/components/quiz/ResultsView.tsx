@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { careersForConcentration } from "@/data/careers";
 import { aidLinksFor, regionNotes } from "@/data/quizContext";
 import { MajorMatch, RiasecKey, RiasecScores } from "@/lib/types";
+import type { CareerPreviews } from "@/components/quiz/QuizClient";
 
 const RIASEC_NAMES: Record<RiasecKey, string> = {
   R: "Realistic",
@@ -19,6 +19,7 @@ interface ResultsViewProps {
   regionId?: string;
   incomeId?: string;
   onRestart: () => void;
+  careerPreviews: CareerPreviews;
 }
 
 export default function ResultsView({
@@ -27,6 +28,7 @@ export default function ResultsView({
   regionId,
   incomeId,
   onRestart,
+  careerPreviews,
 }: ResultsViewProps) {
   const regionNote = regionId ? regionNotes[regionId] : undefined;
   const aidLinks = aidLinksFor(regionId, incomeId);
@@ -60,7 +62,7 @@ export default function ResultsView({
         {matches.map((m, i) => {
           const conc = m.concentration?.concentration;
           const careerChips = conc
-            ? careersForConcentration(m.major.id, conc).slice(0, 3).map((c) => c.title)
+            ? careerPreviews[`${m.major.id}/${conc.id}`] ?? m.major.careerPaths
             : m.major.careerPaths;
 
           return (

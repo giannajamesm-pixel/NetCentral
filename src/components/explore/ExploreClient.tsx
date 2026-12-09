@@ -2,17 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import CareerCard from "@/components/explore/CareerCard";
-import { careersForConcentration } from "@/data/careers";
 import { concentrationsFor, tracksFor } from "@/data/concentrations";
 import { majors } from "@/data/majors";
-import { Concentration } from "@/lib/types";
+import { Career, Concentration } from "@/lib/types";
 
 export default function ExploreClient({
   initialMajorId,
   initialConcentrationId,
+  initialCareers,
 }: {
   initialMajorId?: string;
   initialConcentrationId?: string;
+  // Careers for the initial major/concentration, rendered on the server. Later
+  // picks load from /api/careers so the full career list never ships to the browser.
+  initialCareers: Career[];
 }) {
   const [majorId, setMajorId] = useState<string | undefined>(
     majors.some((m) => m.id === initialMajorId) ? initialMajorId : undefined
@@ -51,16 +54,30 @@ export default function ExploreClient({
   const concentrations = majorId ? concentrationsFor(majorId) : [];
   const tracks = majorId ? tracksFor(majorId) : [];
   const concentration = concentrations.find((c) => c.id === concentrationId);
-  const careers = useMemo(
-    () =>
-      majorId
-        ? careersForConcentration(
-            majorId,
-            concentrationsFor(majorId).find((c) => c.id === concentrationId)
-          )
-        : [],
-    [majorId, concentrationId]
-  );
+  const selectionKey = majorId ? `${majorId}/${concentrationId ?? ""}` : "";
+  const [loaded, setLoaded] = useState<{ key: string; careers: Career[]; failed?: boolean }>(() => ({
+    key: initialMajorId ? `${initialMajorId}/${initialConcentrationId ?? ""}` : "",
+    careers: initialCareers,
+  }));
+  useEffect(() => {
+    if (!majorId || loaded.key === selectionKey) return;
+    let cancelled = false;
+    const query = `major=${encodeURIComponent(majorId)}${concentrationId ? `&concentration=${encodeURIComponent(concentrationId)}` : ""}`;
+    fetch(`/api/careers?${query}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data: { careers: Career[] }) => {
+        if (!cancelled) setLoaded({ key: selectionKey, careers: data.careers });
+      })
+      .catch(() => {
+        if (!cancelled) setLoaded({ key: selectionKey, careers: [], failed: true });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [majorId, concentrationId, selectionKey, loaded.key]);
+  const isLoading = Boolean(majorId) && loaded.key !== selectionKey;
+  const loadFailed = !isLoading && Boolean(loaded.failed);
+  const careers = useMemo(() => (isLoading ? [] : loaded.careers), [isLoading, loaded.careers]);
   const filteredCareers = useMemo(() => {
     const terms = careerQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return careers.filter((career) => {
@@ -230,7 +247,7 @@ export default function ExploreClient({
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700">{selected.description}</p>
               </div>
               <span className="inline-flex shrink-0 self-start rounded-lg border border-ink-100 bg-white px-3 py-2 text-sm font-semibold text-ink-700">
-                {careers.length} career {careers.length === 1 ? "path" : "paths"}
+                {isLoading ? "Loading…" : `${careers.length} career ${careers.length === 1 ? "path" : "paths"}`}
               </span>
             </div>
 
@@ -279,7 +296,7 @@ export default function ExploreClient({
                     {concentration.description}{" "}
                     <span className="text-ink-500">
                       {concentration.careerIds
-                        ? `Showing ${careers.length} careers that fit this concentration.`
+                        ? isLoading ? "Loading the careers that fit this concentration…" : `Showing ${careers.length} careers that fit this concentration.`
                         : "Every career for the major fits this concentration."}
                     </span>
                   </p>
@@ -339,12 +356,21 @@ export default function ExploreClient({
                 )}
               </div>
               <p id="career-search-status" role="status" className="mt-3 text-xs font-medium text-ink-500">
-                Showing {filteredCareers.length} of {careers.length} career {careers.length === 1 ? "path" : "paths"}
-                <span className="sr-only"> for {selected.name}</span>.
+                {isLoading ? "Loading careers…" : <>Showing {filteredCareers.length} of {careers.length} career {careers.length === 1 ? "path" : "paths"}
+                <span className="sr-only"> for {selected.name}</span>.</>}
               </p>
             </div>
 
-            {filteredCareers.length > 0 ? (
+            {isLoading ? (
+              <p className="rounded-xl border border-ink-100 bg-surface p-6 text-center text-sm font-medium text-ink-500">
+                Loading careers…
+              </p>
+            ) : loadFailed ? (
+              <div role="alert" className="rounded-xl border border-dashed border-ink-100 bg-surface p-6 text-center">
+                <h3 className="font-display text-lg font-bold text-ink-900">Careers didn&apos;t load</h3>
+                <p className="mt-2 text-sm text-ink-500">Check your connection, then reload the page to try again.</p>
+              </div>
+            ) : filteredCareers.length > 0 ? (
               <div className="flex flex-col gap-4">
                 {filteredCareers.map((c) => (
                   <CareerCard key={c.id} career={c} majorId={majorId} />
